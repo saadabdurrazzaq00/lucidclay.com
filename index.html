@@ -592,6 +592,42 @@ html,body{overflow-x:clip}
 @media(max-width:540px){.budget-options{max-height:min(280px,40vh)}.budget-trigger{min-height:52px}.budget-options [role="option"]{min-height:46px}}
 @media(prefers-reduced-motion:reduce){.budget-trigger,.budget-trigger svg,.budget-options [role="option"]{transition:none}}
 
+
+/* ---------- explainer video ---------- */
+.watch{padding:72px 0 0}
+.watch-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.watch-frame{margin:0 auto;width:100%;max-width:max(640px,calc((100vh - 280px) * 1.7778));position:relative;border-radius:var(--radius-sign);background:var(--sign);padding:12px;box-shadow:0 40px 80px -40px rgba(12,28,26,.55),0 0 0 2px var(--ink)}
+.watch-frame::after{content:"";position:absolute;left:36px;right:36px;bottom:-9px;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--lane) 0 28px,transparent 28px 48px)}
+.watch-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:calc(var(--radius-sign) - 10px);background:var(--sign-deep)}
+.watch-frame video:focus-visible{outline-offset:2px}
+.watch-stage{position:relative;border-radius:calc(var(--radius-sign) - 10px);overflow:hidden;background:var(--sign-deep);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.watch-dock{display:flex;align-items:center;gap:16px;padding:14px 8px 4px}
+.wc-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;min-width:46px;padding:0;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;flex:none;transition:background .2s,border-color .2s,transform .2s var(--ease),color .2s}
+.wc-btn svg{width:21px;height:21px;flex:none}
+.wc-btn:hover{background:var(--lane);border-color:var(--lane);color:#16221f;transform:translateY(-2px)}
+.wc-btn:active{transform:translateY(0) scale(.96)}
+.wc-sound{padding:0 20px 0 15px;font-weight:800;font-size:15px}
+.wc-sound .wc-label{line-height:1}
+.watch-bar{position:relative;flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
+.watch-bar i{display:block;height:100%;width:0;border-radius:2px;background:var(--lane)}
+/* state-driven icons (state classes live on the figure) */
+.watch-frame .i-play,.watch-frame .i-replay,.watch-frame .i-sound{display:none}
+.watch-frame.is-paused .i-pause{display:none}.watch-frame.is-paused .i-play{display:block}
+.watch-frame.is-ended .i-pause,.watch-frame.is-ended .i-play{display:none}.watch-frame.is-ended .i-replay{display:block}
+.watch-frame.is-unmuted .i-muted{display:none}.watch-frame.is-unmuted .i-sound{display:block}
+.watch-frame.is-unmuted .wc-sound{padding:0;width:46px}.watch-frame.is-unmuted .wc-label{display:none}
+.watch-frame.is-muted-hint .wc-sound{animation:wc-pulse 2.2s ease-in-out 1s 3}
+@keyframes wc-pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,125,85,0)}50%{box-shadow:0 0 0 8px rgba(244,125,85,.3)}}
+@media (max-width:540px){
+  .watch-dock{gap:12px;padding:10px 4px 2px}
+  .wc-btn{height:42px;min-width:42px}
+  .wc-btn svg{width:19px;height:19px}
+  .wc-sound{padding:0 15px 0 12px;font-size:14px}
+  .watch-frame.is-unmuted .wc-sound{width:42px}
+}
+@media (prefers-reduced-motion:reduce){.watch-frame.is-muted-hint .wc-sound{animation:none}.wc-btn{transition:none}}
+@media (max-width:1080px){.watch{padding-top:56px}.watch-head{grid-template-columns:1fr;gap:20px}}
+@media (max-width:540px){.watch-frame{padding:8px;border-radius:20px}.watch-frame video{border-radius:13px}.watch-frame::after{left:22px;right:22px}}
 </style>
 </head>
 <body id="top">
@@ -694,6 +730,37 @@ html,body{overflow-x:clip}
     <div class="trust-item"><strong>Built around your workflow</strong>We start from your real reports, rules and spreadsheets, not a generic template.</div>
     <div class="trust-item"><strong>Fixed scope, fixed price</strong>Features, milestones and acceptance criteria are agreed in writing before we build.</div>
     <div class="trust-item"><strong>You keep it running</strong>Handover includes the agreed access, documentation and a walkthrough for your team.</div>
+  </div>
+</section>
+
+   <!-- WATCH: Lucid Clay explainer video -->
+<section class="watch" id="watch" aria-labelledby="watchTitle">
+  <div class="wrap">
+    <div class="watch-head">
+      <div><span class="kicker">See it in 60 seconds</span><h2 class="h-section" id="watchTitle">From spreadsheet Friday to approved.</h2></div>
+      <p class="lede">A one-minute look at how Lucid Clay turns your weekly reports into settlements your team can review and approve.</p>
+    </div>
+    <figure class="watch-frame" id="watchFrame">
+      <div class="watch-stage" id="watchStage">
+        <video id="lcVideo" muted playsinline preload="metadata" width="1280" height="720" poster="media/lucidclay-explainer-poster.jpg" aria-label="Lucid Clay explainer video: from weekly spreadsheets to approved settlements">
+          <source src="media/lucidclay-explainer.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="media/lucidclay-explainer.mp4">Download the MP4</a>.
+        </video>
+      </div>
+      <div class="watch-dock" role="group" aria-label="Video controls">
+        <button class="wc-btn" id="wcPlay" type="button" aria-label="Pause video">
+            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg>
+            <svg class="i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.6h4.6"/></svg>
+          </button>
+        <div class="watch-bar" aria-hidden="true"><i id="wcBar"></i></div>
+        <button class="wc-btn wc-sound" id="wcSound" type="button" aria-label="Unmute video" aria-pressed="false">
+            <svg class="i-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="currentColor"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
+            <svg class="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="currentColor"/><path d="M15.5 8.8a4.6 4.6 0 0 1 0 6.4M18.3 6a8.5 8.5 0 0 1 0 12"/></svg>
+            <span class="wc-label">Unmute</span>
+          </button>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -1209,6 +1276,65 @@ $('dlBrief').addEventListener('click',()=>{
   if(!brief)return;const url=URL.createObjectURL(new Blob([brief],{type:'text/plain;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='lucid-clay-project-brief.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
+})();
+
+   
+/* Explainer video: autoplays (muted) when scrolled into view, pauses when it leaves.
+   Custom controls: pause / play / replay, and unmute. */
+(function(){
+  const stage=document.getElementById('watchStage'),frame=document.getElementById('watchFrame'),v=document.getElementById('lcVideo');
+  if(!stage||!frame||!v)return;
+  const playBtn=document.getElementById('wcPlay'),soundBtn=document.getElementById('wcSound'),bar=document.getElementById('wcBar');
+  const label=soundBtn.querySelector('.wc-label');
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let userPaused=false,inView=false;
+  v.muted=true;v.controls=false;v.loop=false;
+  frame.classList.add('is-muted-hint');
+ 
+  const safePlay=()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{frame.classList.add('is-paused');frame.classList.remove('is-playing')})};
+  const wake=()=>{};
+ 
+  function sync(){
+    frame.classList.toggle('is-playing',!v.paused&&!v.ended);
+    frame.classList.toggle('is-paused',v.paused&&!v.ended);
+    frame.classList.toggle('is-ended',v.ended);
+    frame.classList.toggle('is-unmuted',!v.muted&&v.volume>0);
+    const ended=v.ended,paused=v.paused;
+    playBtn.setAttribute('aria-label',ended?'Replay video':paused?'Play video':'Pause video');
+    const un=!v.muted&&v.volume>0;
+    soundBtn.setAttribute('aria-label',un?'Mute video':'Unmute video');
+    soundBtn.setAttribute('aria-pressed',un?'true':'false');
+    label.textContent=un?'Mute':'Unmute';
+    if(un)frame.classList.remove('is-muted-hint');
+    wake();
+  }
+  function toggle(){
+    if(v.ended){v.currentTime=0;userPaused=false;safePlay();return}
+    if(v.paused){userPaused=false;safePlay()}else{userPaused=true;v.pause()}
+  }
+  playBtn.addEventListener('click',e=>{e.stopPropagation();toggle()});
+  stage.addEventListener('click',e=>{if(e.target.closest('.wc-btn'))return;toggle()});
+  soundBtn.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(v.muted||v.volume===0){v.muted=false;if(v.volume===0)v.volume=1}else{v.muted=true}
+    if(v.paused&&!v.ended&&!userPaused&&inView)safePlay();
+  });
+  ['play','pause','ended','volumechange','playing'].forEach(ev=>v.addEventListener(ev,sync));
+ 
+  // progress line
+  v.addEventListener('timeupdate',()=>{if(v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%'});
+ 
+  // autoplay when in view, pause when out (unless the visitor paused it themselves)
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        inView=en.isIntersecting&&en.intersectionRatio>=.5;
+        if(inView){if(!userPaused&&!v.ended&&!reducedMotion)safePlay()}
+        else if(!v.paused){v.pause()}
+      });
+    },{threshold:[0,.5,.75]}).observe(stage);
+  }
+  sync();
 })();
 </script>
 </body>
