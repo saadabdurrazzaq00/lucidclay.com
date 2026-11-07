@@ -342,21 +342,6 @@ footer .brand-mark{width:54px;height:54px}
 .small-btn{border:1.5px solid var(--sign);border-radius:10px;background:#fff;padding:9px 14px 7px;font-size:14px;font-weight:800;color:var(--sign)}
 .small-btn:hover{background:var(--sign);color:#fff}
 
-.msg-code{
-  display:inline-block;
-  padding:1px 6px 2px;
-  margin-right:4px;
-  border-radius:5px;
-  background:rgba(255,255,255,.16);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);
-  color:#f0f5f2;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:.86em;
-  font-weight:700;
-  letter-spacing:.02em;
-  vertical-align:baseline;
-}
-
 /* ---------- footer ---------- */
 footer{background:#0b1816;color:#c3cbce;padding:72px 0 32px}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;padding-bottom:56px}
@@ -369,7 +354,6 @@ footer .tag{margin-top:18px;max-width:28em;font-size:15.5px}
 .foot-links a:hover{color:var(--lane)}
 .foot-bottom{display:flex;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:#8c989d;flex-wrap:wrap}
 .foot-bottom a:hover{color:#fff}
-   
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
@@ -458,6 +442,20 @@ footer .tag{margin-top:18px;max-width:28em;font-size:15.5px}
 .motion-ready [data-reveal].in-view{opacity:1;transform:translate3d(0,0,0)}
 /* Avoid invisible sections when motion is unsupported. */
 .motion-ready [data-reveal].in-view.reg-sign{transform:rotate(-2deg)}
+.msg-code{
+  display:inline-block;
+  padding:1px 6px 2px;
+  margin-right:4px;
+  border-radius:5px;
+  background:rgba(255,255,255,.16);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);
+  color:#f0f5f2;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.86em;
+  font-weight:700;
+  letter-spacing:.02em;
+  vertical-align:baseline;
+}
 /* Lift only actual clickable surfaces, not whole blocks of long copy. */
 @media (hover:hover) and (pointer:fine){
   .btn{transition:transform .3s var(--motion-ease),box-shadow .3s var(--motion-ease),background .2s,color .2s,border-color .2s}
@@ -617,6 +615,15 @@ html,body{overflow-x:clip}
 .watch-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:calc(var(--radius-sign) - 10px);background:var(--sign-deep)}
 .watch-frame video:focus-visible{outline-offset:2px}
 .watch-stage{position:relative;border-radius:calc(var(--radius-sign) - 10px);overflow:hidden;background:var(--sign-deep);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.watch-unmute{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 28px 0 24px;border-radius:18px;border:2px solid rgba(255,255,255,.9);background:var(--lane);color:#16221f;font-weight:800;font-size:18px;letter-spacing:-.005em;box-shadow:0 18px 40px -14px rgba(0,0,0,.65);transition:transform .25s var(--ease),background .2s,opacity .3s var(--ease);animation:wc-pop .5s var(--ease) both}
+.watch-unmute svg{width:26px;height:26px;flex:none}
+.watch-unmute:hover{background:var(--lane-hi);transform:translate(-50%,-50%) scale(1.04)}
+.watch-unmute:active{transform:translate(-50%,-50%) scale(.97)}
+.watch-unmute:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.watch-frame.is-unmuted .watch-unmute{opacity:0;pointer-events:none;visibility:hidden}
+@keyframes wc-pop{from{opacity:0;transform:translate(-50%,-46%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media (max-width:540px){.watch-unmute{height:48px;padding:0 18px 0 15px;border-radius:14px;font-size:15px;gap:9px}.watch-unmute svg{width:21px;height:21px}}
+@media (prefers-reduced-motion:reduce){.watch-unmute{animation:none;transition:none}}
 .watch-dock{display:flex;align-items:center;gap:16px;padding:14px 8px 4px}
 .wc-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;min-width:46px;padding:0;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;flex:none;transition:background .2s,border-color .2s,transform .2s var(--ease),color .2s}
 .wc-btn svg{width:21px;height:21px;flex:none}
@@ -624,8 +631,14 @@ html,body{overflow-x:clip}
 .wc-btn:active{transform:translateY(0) scale(.96)}
 .wc-sound{padding:0 20px 0 15px;font-weight:800;font-size:15px}
 .wc-sound .wc-label{line-height:1}
-.watch-bar{position:relative;flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
-.watch-bar i{display:block;height:100%;width:0;border-radius:2px;background:var(--lane)}
+.watch-bar{--tw:60px;--p:0;position:relative;flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
+.watch-bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:0;border-top:2px dashed rgba(255,255,255,.28);transform:translateY(-50%)}
+.watch-bar i{position:absolute;left:0;top:0;height:100%;width:calc((100% - var(--tw)) * var(--p) + 10px);border-radius:3px;background:var(--lane)}
+.watch-truck{position:absolute;bottom:2px;left:calc((100% - var(--tw)) * var(--p));width:var(--tw);height:auto;aspect-ratio:120/44;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.watch-frame.is-playing .watch-truck{animation:wc-drive .45s ease-in-out infinite alternate}
+@keyframes wc-drive{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+@media (max-width:540px){.watch-bar{--tw:46px}}
+@media (prefers-reduced-motion:reduce){.watch-frame.is-playing .watch-truck{animation:none}}
 /* state-driven icons (state classes live on the figure) */
 .watch-frame .i-play,.watch-frame .i-replay,.watch-frame .i-sound{display:none}
 .watch-frame.is-paused .i-pause{display:none}.watch-frame.is-paused .i-play{display:block}
@@ -749,7 +762,7 @@ html,body{overflow-x:clip}
   </div>
 </section>
 
-   <!-- WATCH: Lucid Clay explainer video -->
+<!-- WATCH: Lucid Clay explainer video -->
 <section class="watch" id="watch" aria-labelledby="watchTitle">
   <div class="wrap">
     <div class="watch-head">
@@ -762,6 +775,10 @@ html,body{overflow-x:clip}
           <source src="media/lucidclay-explainer.mp4" type="video/mp4">
           Your browser can't play this video. <a href="media/lucidclay-explainer.mp4">Download the MP4</a>.
         </video>
+        <button class="watch-unmute" id="wcUnmute" type="button" aria-label="Unmute this video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="currentColor"/><path d="M15.5 8.8a4.6 4.6 0 0 1 0 6.4M18.3 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <span>Unmute this video</span>
+        </button>
       </div>
       <div class="watch-dock" role="group" aria-label="Video controls">
         <button class="wc-btn" id="wcPlay" type="button" aria-label="Pause video">
@@ -769,7 +786,17 @@ html,body{overflow-x:clip}
             <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg>
             <svg class="i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.6h4.6"/></svg>
           </button>
-        <div class="watch-bar" aria-hidden="true"><i id="wcBar"></i></div>
+        <div class="watch-bar" id="wcTrack" aria-hidden="true"><i id="wcBar"></i>
+          <svg class="watch-truck" viewBox="0 0 120 44" aria-hidden="true">
+            <rect x="2" y="4" width="74" height="28" rx="3" fill="#f7f7f2"/>
+            <rect x="2" y="26" width="74" height="3" fill="#f47d55"/>
+            <path d="M80 12h18c4 0 6 2 8 5l6 9v6H80z" fill="#f47d55"/>
+            <path d="M85 15h12c2 0 3 1 4 3l3 5H85z" fill="#142825"/>
+            <rect x="76" y="30" width="38" height="3" fill="#0f1416"/>
+            <circle cx="18" cy="36" r="6" fill="#0f1416"/><circle cx="18" cy="36" r="2.4" fill="#9aa5aa"/>
+            <circle cx="34" cy="36" r="6" fill="#0f1416"/><circle cx="34" cy="36" r="2.4" fill="#9aa5aa"/>
+            <circle cx="98" cy="36" r="6" fill="#0f1416"/><circle cx="98" cy="36" r="2.4" fill="#9aa5aa"/>
+          </svg></div>
         <button class="wc-btn wc-sound" id="wcSound" type="button" aria-label="Unmute video" aria-pressed="false">
             <svg class="i-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="currentColor"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
             <svg class="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="currentColor"/><path d="M15.5 8.8a4.6 4.6 0 0 1 0 6.4M18.3 6a8.5 8.5 0 0 1 0 12"/></svg>
@@ -1155,6 +1182,7 @@ const addMsg=(text,who)=>{
   tgLog.appendChild(m);
   tgLog.scrollTop=tgLog.scrollHeight;
 };
+   
 document.querySelectorAll('.chip-btn').forEach(b=>b.addEventListener('click',()=>{
   b.disabled=true;addMsg(b.dataset.cmd,'me');
   setTimeout(()=>{
@@ -1194,6 +1222,8 @@ else{window.addEventListener('scroll',updRoute,{passive:true});window.addEventLi
    IntersectionObserver keeps animations off the scroll hot path. */
 const revealGroups=[
   ['.trust-item','up'],
+  ['.watch-head > *','up'],
+  ['.watch-frame','scale'],
   ['.services-head > *','up'],
   ['.svc','up'],
   ['.spot-head > *','up'],
@@ -1311,22 +1341,21 @@ $('dlBrief').addEventListener('click',()=>{
 });
 })();
 
-   
 /* Explainer video: autoplays (muted) when scrolled into view, pauses when it leaves.
    Custom controls: pause / play / replay, and unmute. */
 (function(){
   const stage=document.getElementById('watchStage'),frame=document.getElementById('watchFrame'),v=document.getElementById('lcVideo');
   if(!stage||!frame||!v)return;
-  const playBtn=document.getElementById('wcPlay'),soundBtn=document.getElementById('wcSound'),bar=document.getElementById('wcBar');
+  const playBtn=document.getElementById('wcPlay'),soundBtn=document.getElementById('wcSound'),track=document.getElementById('wcTrack');
   const label=soundBtn.querySelector('.wc-label');
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let userPaused=false,inView=false;
   v.muted=true;v.controls=false;v.loop=false;
   frame.classList.add('is-muted-hint');
- 
+
   const safePlay=()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{frame.classList.add('is-paused');frame.classList.remove('is-playing')})};
   const wake=()=>{};
- 
+
   function sync(){
     frame.classList.toggle('is-playing',!v.paused&&!v.ended);
     frame.classList.toggle('is-paused',v.paused&&!v.ended);
@@ -1338,6 +1367,7 @@ $('dlBrief').addEventListener('click',()=>{
     soundBtn.setAttribute('aria-label',un?'Mute video':'Unmute video');
     soundBtn.setAttribute('aria-pressed',un?'true':'false');
     label.textContent=un?'Mute':'Unmute';
+    if(bigUnmute){bigUnmute.tabIndex=un?-1:0;bigUnmute.setAttribute('aria-hidden',un?'true':'false')}
     if(un)frame.classList.remove('is-muted-hint');
     wake();
   }
@@ -1345,6 +1375,8 @@ $('dlBrief').addEventListener('click',()=>{
     if(v.ended){v.currentTime=0;userPaused=false;safePlay();return}
     if(v.paused){userPaused=false;safePlay()}else{userPaused=true;v.pause()}
   }
+  const bigUnmute=document.getElementById('wcUnmute');
+  if(bigUnmute)bigUnmute.addEventListener('click',e=>{e.stopPropagation();soundBtn.click()});
   playBtn.addEventListener('click',e=>{e.stopPropagation();toggle()});
   stage.addEventListener('click',e=>{if(e.target.closest('.wc-btn'))return;toggle()});
   soundBtn.addEventListener('click',e=>{
@@ -1353,10 +1385,15 @@ $('dlBrief').addEventListener('click',()=>{
     if(v.paused&&!v.ended&&!userPaused&&inView)safePlay();
   });
   ['play','pause','ended','volumechange','playing'].forEach(ev=>v.addEventListener(ev,sync));
- 
+
   // progress line
-  v.addEventListener('timeupdate',()=>{if(v.duration)bar.style.width=(v.currentTime/v.duration*100)+'%'});
- 
+  // progress: a small truck drives along the road as the video plays
+  let raf=0;
+  const setProgress=()=>{if(v.duration)track.style.setProperty('--p',Math.min(1,v.currentTime/v.duration).toFixed(4))};
+  const loop=()=>{setProgress();raf=v.paused||v.ended?0:requestAnimationFrame(loop)};
+  v.addEventListener('playing',()=>{cancelAnimationFrame(raf);loop()});
+  ['timeupdate','seeked','loadedmetadata','ended','pause'].forEach(ev=>v.addEventListener(ev,setProgress));
+
   // autoplay when in view, pause when out (unless the visitor paused it themselves)
   if('IntersectionObserver' in window){
     new IntersectionObserver(entries=>{
