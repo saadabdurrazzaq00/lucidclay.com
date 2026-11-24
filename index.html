@@ -849,6 +849,11 @@ html,body{overflow-x:clip}
           <source src="https://pub-6cf06d2ae5b34a988135fde812d3a441.r2.dev/lucidclay-explainer_4K_upscaled.mp4" type="video/mp4">
           Your browser can't play this video. <a href="media/lucidclay-explainer.mp4">Download the MP4</a>.
         </video>
+         <div class="watch-loader" id="wcLoader"
+              role="status" aria-live="polite">
+           <div class="watch-spinner" aria-hidden="true"></div>
+           <span class="watch-loader-text">Loading video...</span>
+         </div>
         <button class="watch-unmute" id="wcUnmute" type="button" aria-label="Unmute this video">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="currentColor"/><path d="M15.5 8.8a4.6 4.6 0 0 1 0 6.4M18.3 6a8.5 8.5 0 0 1 0 12"/></svg>
           <span>Unmute this video</span>
@@ -1427,7 +1432,61 @@ $('dlBrief').addEventListener('click',()=>{
   v.muted=true;v.controls=false;v.loop=false;
   frame.classList.add('is-muted-hint');
 
-  const safePlay=()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{frame.classList.add('is-paused');frame.classList.remove('is-playing')})};
+   
+// Video loading and buffering management
+const setLoading = (loading) => {
+  frame.classList.toggle('is-loading', loading);
+};
+
+const safePlay = () => {
+  setLoading(v.readyState < 3);
+
+  const r = v.play();
+
+  if (r && r.catch) {
+    r.catch(() => {
+      setLoading(false);
+      frame.classList.add('is-paused');
+      frame.classList.remove('is-playing');
+    });
+  }
+};
+
+// Show loading indicator when buffering
+v.addEventListener('waiting', () => {
+  if (!v.paused && !v.ended) {
+    setLoading(true);
+  }
+});
+
+v.addEventListener('stalled', () => {
+  if (!v.paused && !v.ended && v.readyState < 3) {
+    setLoading(true);
+  }
+});
+
+v.addEventListener('play', () => {
+  setLoading(v.readyState < 3);
+});
+
+v.addEventListener('seeking', () => {
+  if (!v.paused && v.readyState < 3) {
+    setLoading(true);
+  }
+});
+
+// Hide loading indicator when playback resumes or stops
+['playing', 'pause', 'ended', 'error', 'abort']
+  .forEach(event => {
+    v.addEventListener(event, () => setLoading(false));
+  });
+
+v.addEventListener('seeked', () => {
+  if (v.paused || v.readyState >= 3) {
+    setLoading(false);
+  }
+});
+
   const wake=()=>{};
 
   function sync(){
