@@ -37,9 +37,11 @@
 <meta property="og:site_name" content="Lucid Clay">
 <meta property="og:locale" content="en_US">
 
-<meta property="og:title" content="Lucid Clay | Custom Software & Business Automation">
+<meta property="og:title" content="Lucid Clay | Custom Software, AI &amp; Business Automation">
+<meta property="og:description" content="From trucking payroll and driver settlements to custom web applications, workflow automation and AI. Software built around your business.">
+<meta name="twitter:card" content="summary_large_image">
 
-<meta name="twitter:title" content="Lucid Clay | Custom Software & Business Automation">
+<meta name="twitter:title" content="Lucid Clay | Custom Software, AI &amp; Business Automation">
 
 <meta name="twitter:description" content="Custom trucking software, workflow automation, web applications and AI integrations. Projects from $900 USD.">
 
@@ -764,6 +766,15 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.watch-frame.is-muted-hint .wc-sound{animation:none}.wc-btn{transition:none}}
 @media (max-width:1080px){.watch{padding-top:56px}.watch-head{grid-template-columns:1fr;gap:20px}}
 @media (max-width:540px){.watch-frame{padding:8px;border-radius:20px}.watch-frame video{border-radius:13px}.watch-frame::after{left:22px;right:22px}}
+/* Contact submission feedback */
+.lc-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.lc-verification{margin-top:22px;min-height:65px;max-width:100%}
+#lcSubmit:disabled{opacity:.65;cursor:wait;transform:none}
+#brief[data-kind="error"]{border-color:#b3261e;background:#fff3f1}
+#brief[data-kind="pending"]{background:#f7f7f2}
+#briefMsg{overflow-wrap:anywhere;margin-bottom:0}
+.lc-direct{font-size:14px;color:var(--steel);margin-top:18px}
+.lc-direct a{text-decoration:underline;text-underline-offset:3px;color:var(--sign);font-weight:700}
 </style>
    
 <script type="application/ld+json">
@@ -1266,9 +1277,9 @@ html,body{overflow-x:clip}
       </ul>
     </div>
     <div class="form-card">
-      <h3>Prepare your project brief</h3>
+      <h3>Tell us about your project</h3>
       <p class="intro">Takes about two minutes.</p>
-      <form id="quoteForm" novalidate>
+      <form id="quoteForm" method="post" action="https://contact-api.lucidclay.com/contact" novalidate>
         <div class="form-grid">
           <div class="ff"><label for="cName">Your name</label><input id="cName" name="name" maxlength="100" autocomplete="name" required></div>
           <div class="ff"><label for="cEmail">Work email</label><input id="cEmail" name="email" type="email" maxlength="160" autocomplete="email" placeholder="you@company.com" required></div>
@@ -1302,21 +1313,19 @@ html,body{overflow-x:clip}
           </div>
           <div class="ff wide"><label for="cDetails">About your project</label><textarea id="cDetails" name="details" maxlength="3000" placeholder="How does the process work today, and what would you like to change?" required></textarea></div>
         </div>
+        <div class="lc-trap" aria-hidden="true"><label for="lcWebsite">Leave this field empty</label><input id="lcWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="lc-verification"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGWOpDL_6pYP5SIS" data-action="contact" data-theme="light" data-size="flexible"></div></div>
+        <noscript><p>JavaScript is needed to send this form. Email <a href="mailto:contact@lucidclay.com">contact@lucidclay.com</a> instead.</p></noscript>
         <div class="form-bottom">
-          <p>Nothing is sent from this page. It prepares a brief you can copy, download or email.</p>
-          <button class="btn btn-sign" type="submit">Prepare brief <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p>We use your information to review and respond to your enquiry. Please do not include passwords or confidential credentials.</p>
+          <button class="btn btn-sign" type="submit" id="lcSubmit"><span id="lcSubmitText">Send enquiry</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </form>
-      <div class="brief" id="brief" role="status" aria-live="polite">
-        <h4>Your brief is ready</h4>
-        <p id="briefMsg">Copy or download it to share with Lucid Clay.</p>
-        <pre id="briefText"></pre>
-        <div class="brief-actions">
-          <button class="small-btn" id="copyBrief" type="button">Copy brief</button>
-          <button class="small-btn" id="dlBrief" type="button">Download .txt</button>
-          <a class="small-btn" id="mailBrief" href="#" hidden>Open email draft</a>
-        </div>
+      <div class="brief" id="brief" role="status" aria-live="polite" aria-atomic="true">
+        <h4 id="lcStatusTitle"></h4>
+        <p id="briefMsg"></p>
       </div>
+      <p class="lc-direct">Prefer email? <a href="mailto:contact@lucidclay.com">contact@lucidclay.com</a></p>
     </div>
   </div>
 </section>
@@ -1346,8 +1355,6 @@ html,body{overflow-x:clip}
 <script>
 (function(){
 'use strict';
-// OPTIONAL: add your verified business email to enable the "Open email draft" button.
-const CONTACT_EMAIL = '';
 
 const $ = id => document.getElementById(id);
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1532,7 +1539,7 @@ if(!reduce){
 }
 
 
-/* Accessible custom budget picker. Retains the original value for brief generation. */
+/* Accessible custom budget picker. Retains the selected value for enquiry submission. */
 const budgetRoot=$('budgetSelect');
 if(budgetRoot){
   const budgetTrigger=$('cBudgetTrigger'),budgetMenu=$('budgetOptions');
@@ -1575,30 +1582,40 @@ if(budgetRoot){
   budgetRoot.addEventListener('focusout',event=>{if(!budgetRoot.contains(event.relatedTarget))closeBudget()});
 }
 
-/* brief generator: nothing leaves the browser */
-let brief='';
-const form=$('quoteForm');
-form.addEventListener('submit',e=>{
-  e.preventDefault();
+/* Contact form: server-side verification and durable submission */
+const form=$('quoteForm'), submit=$('lcSubmit'), submitText=$('lcSubmitText');
+let inFlight=false, previousPayload='', requestId='';
+const showStatus=(title,message,kind)=>{
+  const box=$('brief');box.dataset.kind=kind;box.classList.add('show');
+  $('lcStatusTitle').textContent=title;$('briefMsg').textContent=message;
+};
+form.addEventListener('submit',async e=>{
+  e.preventDefault();if(inFlight)return;
   if(!form.reportValidity())return;
-  const v=id=>id==='cType'?(form.querySelector('input[name=project]:checked')?.value||''):$(id).value.trim();
-  brief=['PROJECT ENQUIRY: LUCID CLAY','',`Name: ${v('cName')}`,`Email: ${v('cEmail')}`,`Project type: ${v('cType')}`,`Estimated budget: ${v('cBudget')}`,'','Project details:',v('cDetails'),'','Prepared on the Lucid Clay website.'].join('\n');
-  $('briefText').textContent=brief;
-  const out=$('brief');out.classList.add('show');out.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
-  const mail=$('mailBrief');
-  if(CONTACT_EMAIL){mail.hidden=false;mail.href=`mailto:${encodeURIComponent(CONTACT_EMAIL)}?subject=${encodeURIComponent('New project enquiry')}&body=${encodeURIComponent(brief)}`;$('briefMsg').textContent='Open an email draft, or copy or download your brief.'}
-  else{mail.hidden=true;$('briefMsg').textContent='Your details stay in your browser. Copy or download this brief to send it to us.'}
+  const fd=new FormData(form);
+  const values=Object.fromEntries(['name','email','project','budget','details','website'].map(k=>[k,String(fd.get(k)||'').trim()]));
+  if(!values.name || !values.details){showStatus('Check your details','Please enter your name and project details.','error');return;}
+  const token=String(fd.get('cf-turnstile-response')||'');
+  if(!token){showStatus('Complete verification','Please complete the security check or wait for it to finish. If it does not load, email us directly.','error');return;}
+  const signature=JSON.stringify(values);
+  if(signature!==previousPayload || !requestId){requestId=crypto.randomUUID();previousPayload=signature;}
+  inFlight=true;submit.disabled=true;submitText.textContent='Sending…';form.setAttribute('aria-busy','true');
+  const disabled=[...form.querySelectorAll('input:not([type=hidden]),textarea,button:not([type=submit])')].filter(el=>!el.disabled);
+  disabled.forEach(el=>el.disabled=true);
+  showStatus('Sending your enquiry','Please keep this page open while we save your submission.','pending');
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),20000);
+  try{
+    const res=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,id:requestId,token}),signal:controller.signal,credentials:'omit'});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok || data.ok!==true || data.reference!==requestId)throw new Error(data.error||'We could not confirm receipt. Please retry or email us directly.');
+    showStatus('Your enquiry has been received','Thank you for contacting Team Lucid Clay. Your reference is '+data.reference+'. We will review your project and get back to you.','success');
+    form.reset();$('cBudget').value='Not decided yet';$('cBudgetValue').textContent='Not decided yet';
+    $('budgetOptions').querySelectorAll('[role="option"]').forEach(el=>el.setAttribute('aria-selected',String(el.dataset.value==='Not decided yet')));
+    previousPayload='';requestId='';
+  }catch(err){showStatus('Submission not confirmed',err.name==='AbortError'?'The request timed out. Retry with the same details or email us directly.':(err.message||'Please retry or email us directly.'),'error');}
+  finally{clearTimeout(timer);disabled.forEach(el=>el.disabled=false);submit.disabled=false;submitText.textContent='Send enquiry';form.removeAttribute('aria-busy');inFlight=false;try{window.turnstile?.reset();}catch{}}
 });
-$('copyBrief').addEventListener('click',async()=>{
-  if(!brief)return;const b=$('copyBrief');
-  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(brief)}else{const ta=document.createElement('textarea');ta.value=brief;document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(!ok)throw 0}
-    b.textContent='Copied';}catch(_){b.textContent='Select the text above to copy'}
-  setTimeout(()=>b.textContent='Copy brief',2200);
-});
-$('dlBrief').addEventListener('click',()=>{
-  if(!brief)return;const url=URL.createObjectURL(new Blob([brief],{type:'text/plain;charset=utf-8'}));
-  const a=document.createElement('a');a.href=url;a.download='lucid-clay-project-brief.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-});
+
 })();
 
 /* Explainer video: autoplays (muted) when scrolled into view, pauses when it leaves.
@@ -1721,5 +1738,6 @@ v.addEventListener('seeked', () => {
   sync();
 })();
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
