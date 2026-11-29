@@ -861,6 +861,373 @@ html,body{overflow-x:clip}
 }
 </script>
 
+   
+<style>
+
+/* ==========================================
+   LUCID CLAY — SUBMISSION CONFIRMATION
+   ========================================== */
+
+#lcSuccess[hidden],
+#quoteForm[hidden] {
+  display: none !important;
+}
+
+/* Hide the original form headings and footer */
+
+.lc-submitted > h3,
+.lc-submitted > .intro,
+.lc-submitted > .brief,
+.lc-submitted > .lc-direct {
+  display: none !important;
+}
+
+/* Confirmation container */
+
+.lc-success {
+  width: 100%;
+  padding: 16px 0 4px;
+  text-align: center;
+  color: #142825;
+  animation: lcSuccessReveal .45s ease both;
+}
+
+@keyframes lcSuccessReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Confirmation icon */
+
+.lc-success-icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 24px;
+  background: #eaf3ed;
+  border: 1px solid #d6e5d9;
+  border-radius: 50%;
+  color: #38765b;
+}
+
+.lc-success-icon svg {
+  width: 48px;
+  height: 48px;
+}
+
+/* Confirmation heading */
+
+.lc-success-eyebrow {
+  color: #38765b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.lc-success h3 {
+  color: #142825;
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.lc-success h3:focus {
+  outline: none;
+}
+
+.lc-success-description {
+  max-width: 390px;
+  margin: 0 auto 28px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #62736b;
+}
+
+/* Enquiry reference */
+
+.lc-success-reference {
+  text-align: left;
+  background: #f5f7f2;
+  border: 1px solid #dce5d9;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 0 0 30px;
+}
+
+.lc-reference-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #62736b;
+  margin-bottom: 10px;
+}
+
+.lc-reference-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lc-reference-row code {
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #142825;
+  overflow-wrap: anywhere;
+  background: transparent;
+}
+
+.lc-copy-reference {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  background: #ffffff;
+  color: #38765b;
+  border: 1px solid #dce5d9;
+  padding: 8px 11px;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.lc-copy-reference:hover {
+  background: #eaf3ed;
+}
+
+.lc-copy-reference svg {
+  width: 15px;
+  height: 15px;
+}
+
+.lc-copy-status {
+  display: block;
+  font-size: 11px;
+  color: #38765b;
+}
+
+.lc-copy-status:not(:empty) {
+  margin-top: 8px;
+}
+
+/* Next steps */
+
+.lc-success-next {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.lc-success-next h4 {
+  color: #142825;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 20px;
+}
+
+.lc-next-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.lc-next-step:last-child {
+  margin-bottom: 0;
+}
+
+.lc-step-icon {
+  display: grid;
+  place-items: center;
+  background: #f0f4ef;
+  border: 1px solid #e1e8df;
+  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  color: #38765b;
+  flex-shrink: 0;
+}
+
+.lc-step-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lc-next-step strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  color: #142825;
+  margin-bottom: 4px;
+}
+
+.lc-next-step p {
+  color: #62736b;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Primary and secondary actions */
+
+.lc-success-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.lc-success-home {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: #142825;
+  color: #ffffff;
+  border: 1px solid #142825;
+  border-radius: 10px;
+  padding: 15px 20px;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+
+.lc-success-home:hover {
+  background: #25463d;
+  color: #ffffff;
+}
+
+.lc-success-home svg {
+  height: 18px;
+  width: 18px;
+}
+
+.lc-new-enquiry {
+  background: transparent;
+  border: 0;
+  padding: 12px;
+  color: #62736b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lc-new-enquiry:hover {
+  color: #142825;
+  text-decoration: underline;
+}
+
+.lc-copy-reference:focus-visible,
+.lc-new-enquiry:focus-visible,
+.lc-success-home:focus-visible {
+  outline: 2px solid #38765b;
+  outline-offset: 4px;
+}
+
+/* Contact footer */
+
+.lc-success-footer {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid #e4e9e1;
+  color: #62736b;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.lc-success-footer a {
+  color: #142825;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+  .lc-success {
+    padding: 6px 0 0;
+  }
+
+  .lc-success-icon {
+    width: 76px;
+    height: 76px;
+    margin-bottom: 20px;
+  }
+
+  .lc-success-icon svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lc-success h3 {
+    font-size: 28px;
+  }
+
+  .lc-success-description {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .lc-success-reference {
+    padding: 14px;
+    margin-bottom: 26px;
+  }
+
+  .lc-reference-row code {
+    font-size: 11px;
+  }
+
+  .lc-reference-row {
+    gap: 8px;
+  }
+
+  .lc-next-step {
+    gap: 12px;
+  }
+
+  .lc-step-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .lc-success-footer a {
+    display: block;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-success {
+    animation: none;
+  }
+}
+
+</style>
+
+
 </head>
 <body id="top">
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -1325,6 +1692,183 @@ html,body{overflow-x:clip}
         <h4 id="lcStatusTitle"></h4>
         <p id="briefMsg"></p>
       </div>
+       
+<!-- Post-submission confirmation -->
+<section
+  class="lc-success"
+  id="lcSuccess"
+  aria-labelledby="lcSuccessHeading"
+  hidden
+>
+  <div class="lc-success-icon" aria-hidden="true">
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="24" cy="24" r="20"/>
+      <path d="m15 24 6 6 12-12"/>
+    </svg>
+  </div>
+
+  <div class="lc-success-eyebrow">
+    Submission confirmed
+  </div>
+
+  <h3 id="lcSuccessHeading" tabindex="-1">
+    Thank you for reaching out.
+  </h3>
+
+  <p class="lc-success-description">
+    Your enquiry is safely with our team.
+    We look forward to learning more about your project.
+  </p>
+
+  <!-- Enquiry reference -->
+  <div class="lc-success-reference">
+    <span class="lc-reference-label">
+      Your enquiry reference
+    </span>
+
+    <div class="lc-reference-row">
+      <code id="lcSuccessReference"></code>
+
+      <button
+        type="button"
+        class="lc-copy-reference"
+        id="lcCopyReference"
+        aria-label="Copy enquiry reference"
+        title="Copy enquiry reference"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="8" y="8" width="12" height="12" rx="2"/>
+          <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+        </svg>
+
+        <span id="lcCopyText">Copy</span>
+      </button>
+    </div>
+
+    <span
+      id="lcCopyStatus"
+      class="lc-copy-status"
+      role="status"
+      aria-live="polite"
+    ></span>
+  </div>
+
+  <!-- Next steps -->
+  <div class="lc-success-next">
+
+    <h4>What happens next?</h4>
+
+    <div class="lc-next-step">
+
+      <div class="lc-step-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="4" width="14" height="17" rx="2"/>
+          <path d="M9 4V2h6v2M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+
+      <div>
+        <strong>We review your requirements</strong>
+        <p>Our team evaluates your project details.</p>
+      </div>
+
+    </div>
+
+    <div class="lc-next-step">
+
+      <div class="lc-step-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2.5-5A8.5 8.5 0 1 1 21 11.5Z"/>
+        </svg>
+      </div>
+
+      <div>
+        <strong>We get in touch</strong>
+        <p>
+          We'll contact you using the email address
+          you provided.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="lc-next-step">
+
+      <div class="lc-step-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+          <path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
+        </svg>
+      </div>
+
+      <div>
+        <strong>We explore the right solution</strong>
+        <p>
+          Together, we'll discuss the scope
+          and next steps.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Confirmation actions -->
+  <div class="lc-success-actions">
+
+    <a href="#top" class="lc-success-home">
+      Return to homepage
+
+      <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true">
+        <path d="M7 17 17 7M7 7h10v10"/>
+      </svg>
+    </a>
+
+    <button
+      type="button"
+      id="lcNewEnquiry"
+      class="lc-new-enquiry"
+    >
+      Submit another enquiry
+    </button>
+
+  </div>
+
+  <div class="lc-success-footer">
+    Need to add something?
+
+    <a href="mailto:contact@lucidclay.com">
+      contact@lucidclay.com
+    </a>
+  </div>
+
+</section>
+<!-- End post-submission confirmation -->
+
       <p class="lc-direct">Prefer email? <a href="mailto:contact@lucidclay.com">contact@lucidclay.com</a></p>
     </div>
   </div>
@@ -1582,41 +2126,509 @@ if(budgetRoot){
   budgetRoot.addEventListener('focusout',event=>{if(!budgetRoot.contains(event.relatedTarget))closeBudget()});
 }
 
-/* Contact form: server-side verification and durable submission */
-const form=$('quoteForm'), submit=$('lcSubmit'), submitText=$('lcSubmitText');
-let inFlight=false, previousPayload='', requestId='';
-const showStatus=(title,message,kind)=>{
-  const box=$('brief');box.dataset.kind=kind;box.classList.add('show');
-  $('lcStatusTitle').textContent=title;$('briefMsg').textContent=message;
-};
-form.addEventListener('submit',async e=>{
-  e.preventDefault();if(inFlight)return;
-  if(!form.reportValidity())return;
-  const fd=new FormData(form);
-  const values=Object.fromEntries(['name','email','project','budget','details','website'].map(k=>[k,String(fd.get(k)||'').trim()]));
-  if(!values.name || !values.details){showStatus('Check your details','Please enter your name and project details.','error');return;}
-  const token=String(fd.get('cf-turnstile-response')||'');
-  if(!token){showStatus('Complete verification','Please complete the security check or wait for it to finish. If it does not load, email us directly.','error');return;}
-  const signature=JSON.stringify(values);
-  if(signature!==previousPayload || !requestId){requestId=crypto.randomUUID();previousPayload=signature;}
-  inFlight=true;submit.disabled=true;submitText.textContent='Sending…';form.setAttribute('aria-busy','true');
-  const disabled=[...form.querySelectorAll('input:not([type=hidden]),textarea,button:not([type=submit])')].filter(el=>!el.disabled);
-  disabled.forEach(el=>el.disabled=true);
-  showStatus('Sending your enquiry','Please keep this page open while we save your submission.','pending');
-  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),20000);
-  try{
-    const res=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,id:requestId,token}),signal:controller.signal,credentials:'omit'});
-    const data=await res.json().catch(()=>({}));
-    if(!res.ok || data.ok!==true || data.reference!==requestId)throw new Error(data.error||'We could not confirm receipt. Please retry or email us directly.');
-    showStatus('Your enquiry has been received','Thank you for contacting Team Lucid Clay. Your reference is '+data.reference+'. We will review your project and get back to you.','success');
-    form.reset();$('cBudget').value='Not decided yet';$('cBudgetValue').textContent='Not decided yet';
-    $('budgetOptions').querySelectorAll('[role="option"]').forEach(el=>el.setAttribute('aria-selected',String(el.dataset.value==='Not decided yet')));
-    previousPayload='';requestId='';
-  }catch(err){showStatus('Submission not confirmed',err.name==='AbortError'?'The request timed out. Retry with the same details or email us directly.':(err.message||'Please retry or email us directly.'),'error');}
-  finally{clearTimeout(timer);disabled.forEach(el=>el.disabled=false);submit.disabled=false;submitText.textContent='Send enquiry';form.removeAttribute('aria-busy');inFlight=false;try{window.turnstile?.reset();}catch{}}
-});
 
-})();
+/* Contact form: server-side verification and durable submission */
+
+const form = $('quoteForm');
+const submit = $('lcSubmit');
+const submitText = $('lcSubmitText');
+
+const successPanel = $('lcSuccess');
+const successReference = $('lcSuccessReference');
+const successHeading = $('lcSuccessHeading');
+const contactCard = form.parentElement;
+
+let inFlight = false;
+let previousPayload = '';
+let requestId = '';
+let copyTimer;
+
+
+/* ==========================================
+   STATUS MESSAGES
+   ========================================== */
+
+const showStatus = (title, message, kind) => {
+
+  const box = $('brief');
+
+  box.dataset.kind = kind;
+  box.classList.add('show');
+
+  $('lcStatusTitle').textContent = title;
+  $('briefMsg').textContent = message;
+
+};
+
+const clearStatus = () => {
+
+  const box = $('brief');
+
+  box.classList.remove('show');
+
+  delete box.dataset.kind;
+
+  $('lcStatusTitle').textContent = '';
+  $('briefMsg').textContent = '';
+
+};
+
+
+/* ==========================================
+   RESET FORM
+   ========================================== */
+
+const resetEnquiryForm = () => {
+
+  form.reset();
+
+  $('cBudget').value = 'Not decided yet';
+
+  $('cBudgetValue').textContent =
+    'Not decided yet';
+
+  $('budgetOptions')
+    .querySelectorAll('[role="option"]')
+    .forEach(el => {
+
+      el.setAttribute(
+        'aria-selected',
+        String(
+          el.dataset.value === 'Not decided yet'
+        )
+      );
+
+    });
+
+  previousPayload = '';
+  requestId = '';
+
+};
+
+
+/* ==========================================
+   SUCCESS CONFIRMATION SCREEN
+   ========================================== */
+
+const showSuccess = reference => {
+
+  clearStatus();
+
+  clearTimeout(copyTimer);
+
+  successReference.textContent = reference;
+
+  $('lcCopyText').textContent = 'Copy';
+
+  $('lcCopyStatus').textContent = '';
+
+  form.hidden = true;
+
+  contactCard.classList.add('lc-submitted');
+
+  successPanel.hidden = false;
+
+  requestAnimationFrame(() => {
+
+    successHeading.focus({
+      preventScroll: true
+    });
+
+    successPanel.scrollIntoView({
+
+      behavior: window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches ? 'auto' : 'smooth',
+
+      block: 'start'
+
+    });
+
+  });
+
+};
+
+
+/* ==========================================
+   COPY ENQUIRY REFERENCE
+   ========================================== */
+
+$('lcCopyReference').addEventListener(
+  'click',
+  async () => {
+
+    const reference =
+      successReference.textContent;
+
+    if (!reference) return;
+
+    clearTimeout(copyTimer);
+
+    try {
+
+      await navigator.clipboard.writeText(
+        reference
+      );
+
+      $('lcCopyText').textContent =
+        'Copied';
+
+      $('lcCopyStatus').textContent =
+        'Reference copied to clipboard.';
+
+      copyTimer = setTimeout(() => {
+
+        $('lcCopyText').textContent =
+          'Copy';
+
+        $('lcCopyStatus').textContent =
+          '';
+
+      }, 2500);
+
+    } catch {
+
+      $('lcCopyStatus').textContent =
+        'Please select and copy your reference manually.';
+
+    }
+
+  }
+);
+
+
+/* ==========================================
+   START ANOTHER ENQUIRY
+   ========================================== */
+
+$('lcNewEnquiry').addEventListener(
+  'click',
+  () => {
+
+    if (inFlight) return;
+
+    clearTimeout(copyTimer);
+
+    resetEnquiryForm();
+
+    clearStatus();
+
+    successPanel.hidden = true;
+
+    successReference.textContent = '';
+
+    $('lcCopyStatus').textContent = '';
+
+    $('lcCopyText').textContent = 'Copy';
+
+    contactCard.classList.remove(
+      'lc-submitted'
+    );
+
+    form.hidden = false;
+
+    submit.disabled = false;
+
+    submitText.textContent = 'Send enquiry';
+
+    try {
+
+      window.turnstile?.reset();
+
+    } catch {
+
+      /* Existing widget may not be ready */
+
+    }
+
+    requestAnimationFrame(() => {
+
+      form.scrollIntoView({
+
+        behavior: window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+        ).matches ? 'auto' : 'smooth',
+
+        block: 'start'
+
+      });
+
+      $('cName').focus({
+        preventScroll: true
+      });
+
+    });
+
+  }
+);
+
+
+/* ==========================================
+   PROCESS CONTACT FORM SUBMISSION
+   ========================================== */
+
+form.addEventListener('submit', async e => {
+
+  e.preventDefault();
+
+  if (inFlight || form.hidden) return;
+
+  if (!form.reportValidity()) return;
+
+  const fd = new FormData(form);
+
+  const values = Object.fromEntries(
+
+    [
+      'name',
+      'email',
+      'project',
+      'budget',
+      'details',
+      'website'
+    ].map(k => [
+
+      k,
+
+      String(fd.get(k) || '').trim()
+
+    ])
+
+  );
+
+  if (!values.name || !values.details) {
+
+    showStatus(
+
+      'Check your details',
+
+      'Please enter your name and project details.',
+
+      'error'
+
+    );
+
+    return;
+
+  }
+
+  const token = String(
+    fd.get('cf-turnstile-response') || ''
+  );
+
+  if (!token) {
+
+    showStatus(
+
+      'Complete verification',
+
+      'Please complete the security check or wait for it to finish. If it does not load, email us directly.',
+
+      'error'
+
+    );
+
+    return;
+
+  }
+
+
+  /* Maintain the reference for safe retries */
+
+  const signature = JSON.stringify(values);
+
+  if (
+    signature !== previousPayload ||
+    !requestId
+  ) {
+
+    requestId = crypto.randomUUID();
+
+    previousPayload = signature;
+
+  }
+
+
+  /* Prevent duplicate submissions */
+
+  inFlight = true;
+
+  submit.disabled = true;
+
+  submitText.textContent = 'Sending…';
+
+  form.setAttribute(
+    'aria-busy',
+    'true'
+  );
+
+  const disabled = [
+
+    ...form.querySelectorAll(
+      'input:not([type=hidden]),textarea,button:not([type=submit])'
+    )
+
+  ].filter(el => !el.disabled);
+
+  disabled.forEach(
+    el => el.disabled = true
+  );
+
+  showStatus(
+
+    'Sending your enquiry',
+
+    'Please keep this page open while we save your submission.',
+
+    'pending'
+
+  );
+
+
+  /* Request timeout */
+
+  const controller = new AbortController();
+
+  const timer = setTimeout(
+    () => controller.abort(),
+    20000
+  );
+
+  let confirmedReference = '';
+
+
+  /* Submit to Cloudflare Worker */
+
+  try {
+
+    const res = await fetch(
+
+      form.action,
+
+      {
+        method: 'POST',
+
+        headers: {
+          'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+
+          ...values,
+
+          id: requestId,
+
+          token
+
+        }),
+
+        signal: controller.signal,
+
+        credentials: 'omit'
+      }
+
+    );
+
+    const data = await res.json()
+      .catch(() => ({}));
+
+
+    /* Require confirmed backend receipt */
+
+    if (
+
+      !res.ok ||
+
+      data.ok !== true ||
+
+      data.reference !== requestId
+
+    ) {
+
+      throw new Error(
+
+        data.error ||
+
+        'We could not confirm receipt. Please retry or email us directly.'
+
+      );
+
+    }
+
+    confirmedReference = data.reference;
+
+
+  } catch (err) {
+
+    /* Keep all user input available on failure */
+
+    showStatus(
+
+      'Submission not confirmed',
+
+      err.name === 'AbortError'
+
+        ? 'The request timed out. Retry with the same details or email us directly.'
+
+        : (
+            err.message ||
+            'Please retry or email us directly.'
+          ),
+
+      'error'
+
+    );
+
+  } finally {
+
+    clearTimeout(timer);
+
+    disabled.forEach(
+      el => el.disabled = false
+    );
+
+    submit.disabled = false;
+
+    submitText.textContent = 'Send enquiry';
+
+    form.removeAttribute('aria-busy');
+
+    inFlight = false;
+
+    /*
+     * Refresh verification after failed attempts.
+     * After success, it is refreshed only when
+     * the visitor starts another enquiry.
+     */
+
+    if (!confirmedReference) {
+
+      try {
+
+        window.turnstile?.reset();
+
+      } catch {
+
+        /* Widget may not be ready */
+
+      }
+
+    }
+
+  }
+
+
+  /* Display success only after confirmed receipt */
+
+  if (confirmedReference) {
+
+    resetEnquiryForm();
+
+    showSuccess(confirmedReference);
+
+  }
+
+});
 
 /* Explainer video: autoplays (muted) when scrolled into view, pauses when it leaves.
    Custom controls: pause / play / replay, and unmute. */
