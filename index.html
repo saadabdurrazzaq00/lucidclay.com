@@ -2149,28 +2149,19 @@ let copyTimer;
    ========================================== */
 
 const showStatus = (title, message, kind) => {
-
   const box = $('brief');
-
   box.dataset.kind = kind;
   box.classList.add('show');
-
   $('lcStatusTitle').textContent = title;
   $('briefMsg').textContent = message;
-
 };
 
 const clearStatus = () => {
-
   const box = $('brief');
-
   box.classList.remove('show');
-
   delete box.dataset.kind;
-
   $('lcStatusTitle').textContent = '';
   $('briefMsg').textContent = '';
-
 };
 
 
@@ -2179,75 +2170,49 @@ const clearStatus = () => {
    ========================================== */
 
 const resetEnquiryForm = () => {
-
   form.reset();
-
   $('cBudget').value = 'Not decided yet';
-
   $('cBudgetValue').textContent =
     'Not decided yet';
-
   $('budgetOptions')
     .querySelectorAll('[role="option"]')
     .forEach(el => {
-
       el.setAttribute(
         'aria-selected',
         String(
           el.dataset.value === 'Not decided yet'
         )
       );
-
     });
-
   previousPayload = '';
   requestId = '';
-
 };
-
 
 /* ==========================================
    SUCCESS CONFIRMATION SCREEN
    ========================================== */
 
 const showSuccess = reference => {
-
   clearStatus();
-
   clearTimeout(copyTimer);
-
   successReference.textContent = reference;
-
   $('lcCopyText').textContent = 'Copy';
-
   $('lcCopyStatus').textContent = '';
-
   form.hidden = true;
-
   contactCard.classList.add('lc-submitted');
-
   successPanel.hidden = false;
-
   requestAnimationFrame(() => {
-
     successHeading.focus({
       preventScroll: true
     });
-
     successPanel.scrollIntoView({
-
       behavior: window.matchMedia(
         '(prefers-reduced-motion: reduce)'
       ).matches ? 'auto' : 'smooth',
-
       block: 'start'
-
     });
-
   });
-
 };
-
 
 /* ==========================================
    COPY ENQUIRY REFERENCE
@@ -2256,46 +2221,30 @@ const showSuccess = reference => {
 $('lcCopyReference').addEventListener(
   'click',
   async () => {
-
     const reference =
       successReference.textContent;
-
     if (!reference) return;
-
     clearTimeout(copyTimer);
-
     try {
-
       await navigator.clipboard.writeText(
         reference
       );
-
       $('lcCopyText').textContent =
         'Copied';
-
       $('lcCopyStatus').textContent =
         'Reference copied to clipboard.';
-
       copyTimer = setTimeout(() => {
-
         $('lcCopyText').textContent =
           'Copy';
-
         $('lcCopyStatus').textContent =
           '';
-
       }, 2500);
-
     } catch {
-
       $('lcCopyStatus').textContent =
         'Please select and copy your reference manually.';
-
     }
-
   }
 );
-
 
 /* ==========================================
    START ANOTHER ENQUIRY
@@ -2304,61 +2253,38 @@ $('lcCopyReference').addEventListener(
 $('lcNewEnquiry').addEventListener(
   'click',
   () => {
-
     if (inFlight) return;
-
     clearTimeout(copyTimer);
-
     resetEnquiryForm();
-
     clearStatus();
-
     successPanel.hidden = true;
-
     successReference.textContent = '';
-
     $('lcCopyStatus').textContent = '';
-
     $('lcCopyText').textContent = 'Copy';
-
     contactCard.classList.remove(
       'lc-submitted'
     );
-
     form.hidden = false;
-
     submit.disabled = false;
-
     submitText.textContent = 'Send enquiry';
-
     try {
-
       window.turnstile?.reset();
-
     } catch {
-
       /* Existing widget may not be ready */
-
     }
 
     requestAnimationFrame(() => {
-
       form.scrollIntoView({
-
         behavior: window.matchMedia(
           '(prefers-reduced-motion: reduce)'
         ).matches ? 'auto' : 'smooth',
-
         block: 'start'
-
       });
-
+       
       $('cName').focus({
         preventScroll: true
       });
-
     });
-
   }
 );
 
@@ -2574,62 +2500,38 @@ form.addEventListener('submit', async e => {
             err.message ||
             'Please retry or email us directly.'
           ),
-
       'error'
-
     );
-
   } finally {
-
     clearTimeout(timer);
-
     disabled.forEach(
       el => el.disabled = false
     );
-
     submit.disabled = false;
-
     submitText.textContent = 'Send enquiry';
-
     form.removeAttribute('aria-busy');
-
     inFlight = false;
-
     /*
      * Refresh verification after failed attempts.
      * After success, it is refreshed only when
      * the visitor starts another enquiry.
      */
-
     if (!confirmedReference) {
-
       try {
-
         window.turnstile?.reset();
-
       } catch {
-
         /* Widget may not be ready */
-
       }
-
     }
-
   }
-
-
   /* Display success only after confirmed receipt */
-
   if (confirmedReference) {
-
     resetEnquiryForm();
-
     showSuccess(confirmedReference);
-
   }
-
 });
-
+})();
+   
 /* Explainer video: autoplays (muted) when scrolled into view, pauses when it leaves.
    Custom controls: pause / play / replay, and unmute. */
 (function(){
