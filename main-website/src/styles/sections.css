@@ -493,3 +493,28 @@
   }
 
 }
+
+/* =========================================
+   REQUIRED FIELD INDICATORS
+   ========================================= */
+
+#brief .fld:has(
+  :is(input, select, textarea)[required]
+) > label::after {
+
+  content: "*";
+
+  display: inline-block;
+
+  margin-left: 5px;
+
+  color: #ff9b9b;
+
+  font-size: 1.15em;
+  font-weight: 700;
+
+  line-height: 1;
+
+  vertical-align: middle;
+
+}
