@@ -130,3 +130,44 @@
   .faq details p { padding-right: 0; }
   .brief-foot .btn { width: 100%; }
 }
+
+/* Append to the existing src/styles/sections.css, after contact styles. */
+#brief .lc-brief-honeypot {
+  position: absolute !important;
+  inset: auto auto auto -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+#brief .lc-brief-security { margin-top: 24px; }
+#brief [data-turnstile] { min-height: 65px; max-width: 100%; }
+#brief [data-security-status], #brief .lc-brief-submit-status {
+  margin: 8px 0 0;
+  color: inherit;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+#brief .lc-brief-submit-status:empty { display: none; }
+#brief [data-security-retry] { margin-top: 6px; }
+#brief .lc-brief-confirmation > p { margin-top: 12px; }
+#brief .lc-brief-reference {
+  display: grid;
+  gap: 10px;
+  align-items: start;
+  justify-items: start;
+  margin-top: 24px;
+  padding: 18px 20px;
+  border: 1px solid #dbe5f6;
+  border-radius: 12px;
+  background-image: linear-gradient(#1450e00c 1px, transparent 1px),
+    linear-gradient(90deg,#1450e00c 1px,transparent 1px);
+  background-size: 18px 18px;
+  background-color: #f6faff;
+}
+#brief .lc-brief-reference code { color: #1450e0; font-size: 1rem; overflow-wrap: anywhere; max-width: 100%; }
+#brief .lc-brief-reference small { color: #44568c; }
+#brief [aria-busy="true"], #brief[aria-busy="true"] button[type="submit"] { cursor: progress; }
+#brief [hidden] { display: none !important; }
+#brief .ready:not([hidden]) { animation: lc-brief-in 420ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes lc-brief-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { #brief .ready:not([hidden]) { animation: none; } }
