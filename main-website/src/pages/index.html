@@ -2485,6 +2485,7 @@
           <input
             id="f-name"
             name="name"
+            maxlength="100"
             autocomplete="name"
             required
           >
@@ -2502,8 +2503,10 @@
           <input
             id="f-org"
             name="organization"
+            maxlength="160"
             autocomplete="organization"
           >
+          <span class="err" id="e-org"></span>
 
         </p>
 
@@ -2547,6 +2550,7 @@
           <textarea
             id="f-details"
             name="details"
+            maxlength="3000"
             rows="4"
             required
             aria-describedby="h-details"
@@ -2570,6 +2574,7 @@
           <input
             id="f-email"
             name="email"
+            maxlength="160"
             type="email"
             autocomplete="email"
             inputmode="email"
@@ -2582,47 +2587,42 @@
 
       </div>
 
-      <div class="brief-foot">
-
-        <button class="btn btn-white" type="submit">
-          Prepare my enquiry
-        </button>
-
-        <p data-privacy>
-          Nothing is sent until you send the email yourself.
-        </p>
-
+      <!-- Offscreen spam trap; do not remove. -->
+      <div class="lc-brief-honeypot" aria-hidden="true" inert>
+        <label for="f-website">Leave this field empty</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
 
+      <div class="lc-brief-security">
+        <div data-turnstile data-sitekey="0x4AAAAAAGWOpDL_6pYP5SIS"></div>
+        <p data-security-status role="status">Security verification</p>
+        <button class="textlink" type="button" data-security-retry hidden>Refresh security check</button>
+      </div>
+
+      <div class="brief-foot">
+        <button class="btn btn-white" type="submit">Send my enquiry</button>
+        <p data-privacy>We use these details to respond to your enquiry.</p>
+      </div>
+      <p class="lc-brief-submit-status" role="status" data-submit-status></p>
+
       <div class="ready" id="ready" tabindex="-1" hidden>
-
-        <h3 data-ready-title>
-          Your enquiry is ready to send
-        </h3>
-
-        <pre data-ready-text></pre>
-
-        <div class="ready-actions">
-
-          <a
-            class="btn btn-blue"
-            data-mail
-            href="mailto:contact@lucidclay.com"
-          >
-            Open in my email app
-          </a>
-
-          <button class="textlink" type="button" data-copy>
-            Copy the text
-          </button>
-
+        <h3 data-ready-title>Enquiry received.</h3>
+        <div class="lc-brief-confirmation" data-ready-confirmation hidden>
+          <p>Thank you for sharing your requirements. We have securely recorded your brief and will be in touch with a practical next step.</p>
+          <div class="lc-brief-reference">
+            <small>Your enquiry reference</small>
+            <code data-ready-reference></code>
+            <button class="textlink" type="button" data-copy-reference>Copy reference</button>
+          </div>
         </div>
-
-        <p>
-          If your email app does not open, copy the text
-          and send it to contact@lucidclay.com.
-        </p>
-
+        <div data-ready-fallback hidden>
+          <p>Retry the form with the same details first. If you prefer to contact us directly, use the email option below. If you already submitted, include the reference to help avoid a duplicate.</p>
+          <pre data-ready-text></pre>
+          <div class="ready-actions">
+            <a class="btn btn-blue" data-mail href="mailto:contact@lucidclay.com">Open in my email app</a>
+            <button class="textlink" type="button" data-copy>Copy the text</button>
+          </div>
+        </div>
       </div>
 
     </form>
@@ -2630,6 +2630,7 @@
   </div>
 
 </section>
+
 
 </main>
 
