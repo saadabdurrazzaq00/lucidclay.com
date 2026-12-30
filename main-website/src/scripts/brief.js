@@ -221,12 +221,19 @@ export function initBrief() {
     }
   }
   function showConfirmed(reference, focus = false) {
-    title.textContent = 'Enquiry received.';
+  
+    title.textContent = 'Thank you for reaching out.';
+  
     ready.classList.add('is-sent');
+  
     readyConfirmation.hidden = false;
+  
     referenceNode.textContent = reference;
+  
     fallback.hidden = true;
-    reveal({focus});
+  
+    reveal({ focus });
+  
   }
   function showFallback(current, message, reference) {
     text = composeBrief(current.data) + (reference ? '\n\nSubmission reference: ' + reference : '');
