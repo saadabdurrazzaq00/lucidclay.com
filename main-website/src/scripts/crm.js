@@ -28,6 +28,7 @@ const SEED = [
   {
     id: 'northstar',
     name: 'Maya Chen',
+    avatar: 'maya-chen.webp',
     company: 'Northstar Studio',
     request: 'Needs a customer portal with a clear deadline. Wants an initial discussion this week.',
     value: 18000,
@@ -39,6 +40,7 @@ const SEED = [
   {
     id: 'meridian',
     name: 'Oliver Reed',
+    avatar: 'oliver-reed.webp',
     company: 'Meridian Works',
     request: 'Repetitive customer onboarding and approvals need automation. Requested a proposal.',
     value: 12000,
@@ -53,6 +55,7 @@ const SEED = [
   {
     id: 'harbour',
     name: 'Aisha Malik',
+    avatar: 'aisha-malik.webp',
     company: 'Harbour Retail',
     request: 'Connect customer records with order management and reduce manual data entry.',
     value: 24000,
@@ -67,6 +70,7 @@ const SEED = [
   {
     id: 'atlas',
     name: 'Daniel Brooks',
+    avatar: 'daniel-brooks.webp',
     company: 'Atlas Advisory',
     request: 'Replace manual weekly reporting with a single operational dashboard.',
     value: 8500,
@@ -790,6 +794,8 @@ export function initCRM() {
     const lead = {
 
       id: 'new-' + serial++,
+
+      avatar: allocateAvatar(leads),
 
       name,
 
@@ -1560,10 +1566,10 @@ export function initCRM() {
 
           },
 
-          T(
-            'span',
-            'crm-avatar',
-            initials(l.name)
+          createAvatar(
+            l.name,
+            l.avatar,
+            'crm-avatar'
           ),
 
           el(
@@ -1777,10 +1783,10 @@ export function initCRM() {
 
         { class: 'crm-person' },
 
-        T(
-          'span',
-          'crm-avatar crm-avatar-large',
-          initials(lead.name)
+        createAvatar(
+          lead.name,
+          lead.avatar,
+          'crm-avatar crm-avatar-large'
         ),
 
         el(
@@ -2528,10 +2534,10 @@ function previewScene(step) {
 
           { class: 'crm-preview-person' },
 
-          T(
-            'span',
-            'crm-avatar',
-            initials(lead.name)
+          createAvatar(
+            lead.name,
+            lead.avatar,
+            'crm-avatar'
           ),
 
           el(
