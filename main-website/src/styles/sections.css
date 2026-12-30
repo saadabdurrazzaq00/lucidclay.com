@@ -171,3 +171,325 @@
 #brief .ready:not([hidden]) { animation: lc-brief-in 420ms cubic-bezier(.2,.8,.2,1) both; }
 @keyframes lc-brief-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { #brief .ready:not([hidden]) { animation: none; } }
+
+/* =========================================
+   PREMIUM ENQUIRY CONFIRMATION
+   ========================================= */
+
+#brief #f-email::placeholder {
+  color: rgba(255, 255, 255, .48);
+  font-weight: 400;
+}
+
+/* Confirmation card */
+
+#brief .ready.is-sent {
+  position: relative;
+  padding: clamp(26px, 4vw, 52px);
+  border-bottom-right-radius: clamp(48px, 7vw, 96px);
+  background: #fff;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+#brief .ready.is-sent h3 {
+  font-size: clamp(1.85rem, 3vw, 3rem);
+  line-height: 1.1;
+  font-weight: 640;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+/* Animated confirmation checkmark */
+
+#brief .ready.is-sent h3::before {
+  content: "\2713";
+  display: grid;
+  place-items: center;
+
+  width: 60px;
+  height: 60px;
+
+  margin-bottom: 24px;
+
+  border: 1px solid #dbe6fc;
+  border-radius: 50%;
+
+  background: #edf3ff;
+  color: var(--cobalt);
+
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+
+  animation: lc-confirm-check
+    .65s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* Thank-you message */
+
+#brief .lc-brief-confirmation .lc-brief-thankyou {
+
+  margin-top: 18px;
+
+  color: var(--quiet);
+
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+
+  line-height: 1.75;
+
+  max-width: 42em;
+
+}
+
+/* Contact information */
+
+#brief .lc-brief-contact {
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-top: 32px;
+  padding-block: 22px;
+
+  border-top: 1px solid #e2e9f4;
+  border-bottom: 1px solid #e2e9f4;
+
+  animation: lc-confirm-content
+    .6s .12s both;
+
+}
+
+#brief .lc-brief-contact-icon {
+
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  background: #edf3ff;
+  color: var(--cobalt);
+
+  border-radius: 50%;
+
+}
+
+#brief .lc-brief-contact strong {
+
+  display: block;
+
+  color: var(--ink);
+
+  font-size: .95rem;
+  font-weight: 600;
+
+}
+
+#brief .lc-brief-contact a {
+
+  display: inline-block;
+
+  margin-top: 3px;
+
+  color: var(--quiet);
+
+  font-size: .9rem;
+
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  transition: color .25s ease;
+
+}
+
+#brief .lc-brief-contact a:hover {
+  color: var(--cobalt);
+}
+
+/* Collapsible enquiry reference */
+
+#brief .lc-brief-receipt {
+  margin-top: 14px;
+}
+
+#brief .lc-brief-receipt summary {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding-block: 12px;
+
+  cursor: pointer;
+
+  list-style: none;
+
+  color: var(--quiet);
+
+  font-size: .85rem;
+  font-weight: 500;
+
+  transition: color .25s ease;
+
+}
+
+#brief .lc-brief-receipt summary::-webkit-details-marker {
+  display: none;
+}
+
+#brief .lc-brief-receipt summary::after {
+
+  content: "+";
+
+  color: var(--cobalt);
+
+  font-size: 1.2rem;
+  font-weight: 400;
+
+}
+
+#brief .lc-brief-receipt[open] summary::after {
+  content: "\2212";
+}
+
+#brief .lc-brief-receipt summary:hover {
+  color: var(--cobalt);
+}
+
+#brief .lc-brief-receipt summary:focus-visible {
+
+  outline: 2px solid var(--cobalt);
+  outline-offset: 4px;
+
+}
+
+/* Compact reference area */
+
+#brief .lc-brief-receipt .lc-brief-reference {
+
+  display: grid;
+  gap: 10px;
+
+  margin-top: 4px;
+  padding: 16px;
+
+  border: 1px solid #e1e8f4;
+  border-radius: 8px;
+
+  background: #f5f8fd;
+
+}
+
+#brief .lc-brief-reference p {
+
+  color: var(--quiet);
+
+  font-size: .8rem;
+  line-height: 1.5;
+
+}
+
+#brief .lc-brief-reference code {
+
+  color: var(--cobalt);
+
+  font-size: .85rem;
+
+  overflow-wrap: anywhere;
+  word-break: break-word;
+
+}
+
+#brief .lc-brief-reference .textlink {
+
+  min-height: 36px;
+
+  color: var(--ink);
+
+  font-size: .8rem;
+
+}
+
+#brief .lc-brief-receipt[open] .lc-brief-reference {
+
+  animation: lc-confirm-content
+    .35s ease both;
+
+}
+
+/* Entrance animations */
+
+@keyframes lc-confirm-check {
+
+  0% {
+    opacity: 0;
+    transform: scale(.65);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+}
+
+@keyframes lc-confirm-content {
+
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  #brief .ready.is-sent {
+    padding: 26px;
+    border-bottom-right-radius: 48px;
+  }
+
+  #brief .ready.is-sent h3::before {
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+    margin-bottom: 18px;
+  }
+
+  #brief .lc-brief-contact {
+    margin-top: 24px;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #brief .ready.is-sent h3::before,
+  #brief .lc-brief-contact,
+  #brief .lc-brief-receipt[open] .lc-brief-reference {
+
+    animation: none;
+
+  }
+
+}
