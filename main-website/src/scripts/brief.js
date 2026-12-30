@@ -307,4 +307,5 @@ export function initBrief() {
   copyText.addEventListener('click', () => void copy(text,copyText));
   copyReference.addEventListener('click', () => void copy(referenceNode.textContent,copyReference));
   drawMark();
+  submit.disabled = false;
 }
