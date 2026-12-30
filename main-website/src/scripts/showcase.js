@@ -2,6 +2,7 @@ import { $, $$, el, reduced } from './dom.js';
 import { PORTAL } from './portal.js';
 import { CRM_SHOWCASE } from './crm.js';
 import { ANALYTICS_SHOWCASE } from './analytics.js';
+import { createAvatar } from './avatars.js';
 
 
 const text = (tag, className, value) =>
@@ -71,9 +72,32 @@ function portalScene(step) {
 
       card(
 
-        text('span', 'sc-label', 'Applicant'),
+        el(
+  'div',
+  { class: 'lc-portal-preview-person' },
 
-        text('h4', 'sc-card-heading', 'Amal Rivers'),
+  createAvatar(
+    'Amal Rivers',
+    'amal-rivers.webp'
+  ),
+
+  el(
+    'div',
+    { class: 'lc-portal-preview-copy' },
+
+    text(
+      'span',
+      'sc-label',
+      'Applicant'
+    ),
+
+    text(
+      'h4',
+      'sc-card-heading',
+      'Amal Rivers'
+    )
+  )
+),
 
         row('Site plan', 'Received'),
 
@@ -95,9 +119,32 @@ function portalScene(step) {
 
       card(
 
-        text('span', 'sc-label', 'Case officer'),
+        el(
+  'div',
+  { class: 'lc-portal-preview-person' },
 
-        text('h4', 'sc-card-heading', 'Joon Park'),
+  createAvatar(
+    'Joon Park',
+    'joon-park.webp'
+  ),
+
+  el(
+    'div',
+    { class: 'lc-portal-preview-copy' },
+
+    text(
+      'span',
+      'sc-label',
+      'Case officer'
+    ),
+
+    text(
+      'h4',
+      'sc-card-heading',
+      'Joon Park'
+    )
+  )
+),
 
         text('p', 'sc-message', state.officer),
 
