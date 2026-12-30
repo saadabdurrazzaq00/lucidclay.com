@@ -1,0 +1,205 @@
+/* =========================================
+   LUCID CLAY — AVATAR SYSTEM
+   ========================================= */
+
+.lc-avatar {
+  --avatar-size: 42px;
+
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+
+  flex: 0 0 auto;
+  overflow: hidden;
+
+  border-radius: 50%;
+  background: #e4ecfa;
+  color: #1450e0;
+
+  box-shadow:
+    0 0 0 1px rgba(20, 80, 224, .12),
+    0 3px 8px rgba(6, 23, 74, .06);
+
+  isolation: isolate;
+  vertical-align: middle;
+}
+
+.lc-avatar-fallback {
+  display: grid;
+  place-items: center;
+
+  font-size: calc(var(--avatar-size) * .32);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.lc-avatar-image {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: inherit;
+
+  opacity: 0;
+
+  transition:
+    opacity .25s ease,
+    transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+
+.lc-avatar.is-loaded .lc-avatar-image {
+  opacity: 1;
+}
+
+.lc-avatar.is-loaded .lc-avatar-fallback {
+  visibility: hidden;
+}
+
+
+/* =========================================
+   CRM AVATARS
+   ========================================= */
+
+.lc-avatar.crm-avatar {
+  --avatar-size: 38px;
+
+  border-radius: 50%;
+}
+
+.lc-avatar.crm-avatar-large {
+  --avatar-size: 48px;
+
+  border-radius: 50%;
+}
+
+.crm-contact .lc-avatar {
+  margin-top: 2px;
+}
+
+.crm-contact:hover .lc-avatar-image {
+  transform: scale(1.08);
+}
+
+.crm-contact.is-selected .lc-avatar {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3px #1450e0;
+}
+
+.crm-person .lc-avatar {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3px #dce7fa;
+}
+
+.crm-preview-person .lc-avatar {
+  --avatar-size: 38px;
+}
+
+
+/* =========================================
+   SERVICE PORTAL
+   ========================================= */
+
+.desk h4.lc-portal-person {
+  display: flex;
+
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 14px;
+}
+
+.lc-portal-person .lc-avatar {
+  --avatar-size: 48px;
+}
+
+.desk h4 .lc-avatar,
+.desk h4 .lc-avatar-fallback {
+  opacity: 1;
+  font-weight: 700;
+}
+
+.desk h4 .lc-portal-person-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  opacity: 1;
+}
+
+.lc-portal-role {
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .015em;
+  opacity: .7;
+}
+
+.lc-portal-name {
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+
+.desk-b .lc-avatar {
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, .12);
+}
+
+
+/* =========================================
+   WORKING DEMO PREVIEWS
+   ========================================= */
+
+.lc-portal-preview-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lc-portal-preview-person .lc-avatar {
+  --avatar-size: 42px;
+}
+
+.lc-portal-preview-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lc-portal-preview-copy .sc-card-heading {
+  margin-bottom: 0;
+}
+
+@media (max-width: 560px) {
+
+  .lc-portal-person .lc-avatar {
+    --avatar-size: 40px;
+  }
+
+  .lc-portal-preview-person .lc-avatar {
+    --avatar-size: 36px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .lc-avatar-image {
+    transition: none;
+  }
+
+}
