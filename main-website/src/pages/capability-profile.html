@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Capability profile | Lucid Clay</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lucid Clay's supplier capability profile: software engineering, AI, engagement models, delivery and contact details.">
+  <link rel="canonical" href="https://lucidclay.com/capability-profile.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    /* Standalone profile styles — scoped to this page. */
+    .cp-page {
+      --cp-blue: #1450e0;
+      --cp-ink: #06174a;
+      --cp-muted: #44568c;
+      --cp-rule: #d4dfef;
+      --cp-paper: #fff;
+      --cp-surface: #f3f6fc;
+      margin: 0;
+      background: var(--cp-surface);
+      color: var(--cp-ink);
+    }
+
+    .cp-shell {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 56px);
+    }
+
+    /* Page toolbar */
+    .cp-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-block: 18px;
+    }
+
+    .cp-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 1.13rem;
+      font-weight: 690;
+      text-decoration: none;
+      letter-spacing: -.035em;
+      white-space: nowrap;
+    }
+
+    .cp-brand img {
+      width: 29px;
+      height: auto;
+    }
+
+    .cp-actions {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 28px);
+    }
+
+    .cp-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      font-size: .88rem;
+      font-weight: 570;
+      text-decoration: none;
+    }
+
+    .cp-back:hover { text-decoration: underline; }
+
+    .cp-print {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 0 23px 23px 0;
+      background: var(--cp-ink);
+      color: #fff;
+      font-size: .87rem;
+      font-weight: 620;
+      line-height: 1.15;
+      transition: background .2s, border-radius .35s;
+    }
+
+    .cp-print:hover {
+      background: var(--cp-blue);
+      border-radius: 23px 0 0 23px;
+    }
+
+    .cp-bar svg { width: 17px; height: 17px; flex: none; }
+
+    /* Document cover band */
+    .cp-doc {
+      background: var(--cp-paper);
+      border: 1px solid var(--cp-rule);
+      border-radius: 0 clamp(46px, 8vw, 110px) 0 0;
+      overflow: hidden;
+      margin-bottom: clamp(30px, 6vw, 80px);
+    }
+
+    .cp-hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .58fr);
+      gap: 28px;
+      align-items: center;
+      overflow: hidden;
+      padding: clamp(30px, 5vw, 76px);
+      background: var(--cp-blue);
+      color: #fff;
+    }
+
+    .cp-hero-copy { position: relative; z-index: 1; }
+
+    .cp-hero-brand {
+      display: block;
+      margin-bottom: 24px;
+      font-size: .96rem;
+      font-weight: 650;
+      letter-spacing: -.02em;
+    }
+
+    .cp-hero h1 {
+      max-width: 10em;
+      font-size: clamp(2.5rem, 5.8vw, 5.2rem);
+      letter-spacing: -.055em;
+      font-weight: 620;
+      line-height: .99;
+      text-wrap: balance;
+    }
+
+    .cp-hero p {
+      max-width: 38em;
+      margin-top: 24px;
+      color: #e6eeff;
+      font-size: clamp(.95rem, 1.45vw, 1.1rem);
+      line-height: 1.6;
+    }
+
+    .cp-mark {
+      position: relative;
+      display: grid;
+      place-items: center;
+      align-self: stretch;
+      min-height: 220px;
+    }
+
+    .cp-mark::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, #ffffff19 1px, transparent 1px),
+        linear-gradient(to bottom, #ffffff19 1px, transparent 1px);
+      background-size: 34px 34px;
+      background-position: center;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 80%);
+      mask-image: radial-gradient(ellipse at center, #000 45%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .cp-mark img {
+      position: relative;
+      width: min(78%, 250px);
+      height: auto;
+      filter: drop-shadow(15px 21px 12px #071d6655);
+      transform: translateY(-3px);
+    }
+
+    /* Company facts */
+    .cp-facts {
+      display: grid;
+      grid-template-columns: .7fr 1.1fr 1.2fr;
+      padding-inline: clamp(24px, 5vw, 76px);
+      background: #edf3ff;
+      border-bottom: 1px solid var(--cp-rule);
+    }
+
+    .cp-facts > div {
+      padding: 20px 18px 20px 0;
+    }
+
+    .cp-facts > div + div {
+      border-left: 1px solid var(--cp-rule);
+      padding-left: clamp(18px, 3vw, 40px);
+    }
+
+    .cp-facts dt {
+      margin-bottom: 3px;
+      font-size: .76rem;
+      color: var(--cp-muted);
+      font-weight: 550;
+    }
+
+    .cp-facts dd {
+      font-weight: 640;
+      font-size: clamp(.94rem, 1.5vw, 1.16rem);
+      letter-spacing: -.02em;
+    }
+
+    /* Main document sections */
+    .cp-content {
+      padding: 0 clamp(24px, 5vw, 76px);
+    }
+
+    .cp-section {
+      display: grid;
+      grid-template-columns: minmax(0, .76fr) minmax(0, 2.24fr);
+      gap: clamp(20px, 4vw, 54px);
+      align-items: start;
+      padding-block: clamp(32px, 4.5vw, 58px);
+      border-bottom: 1px solid var(--cp-rule);
+    }
+
+    .cp-section h2 {
+      font-size: clamp(1.65rem, 2.6vw, 2.4rem);
+      font-weight: 620;
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    .cp-section h2 span {
+      color: var(--cp-blue);
+    }
+
+    .cp-cells {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 clamp(20px, 3vw, 40px);
+      min-width: 0;
+    }
+
+    .cp-cells > div {
+      padding: 14px 0 22px;
+      border-top: 1px solid var(--cp-rule);
+      break-inside: avoid;
+      min-width: 0;
+    }
+
+    .cp-cells h3,
+    .cp-engagement h3,
+    .cp-delivery h3 {
+      margin-bottom: 8px;
+      font-size: 1.12rem;
+      font-weight: 640;
+      letter-spacing: -.025em;
+      line-height: 1.16;
+      text-wrap: pretty;
+    }
+
+    .cp-cells p,
+    .cp-engagement p,
+    .cp-delivery p,
+    .cp-values-note {
+      color: var(--cp-muted);
+      font-size: .93rem;
+      line-height: 1.55;
+    }
+
+    /* Older builds may still generate this field. Keep the profile client-facing. */
+    .cp-cells .tools { display: none; }
+
+    /* Engagement models */
+    .cp-engagement {
+      display: grid;
+      gap: 16px;
+    }
+
+    .cp-engagement > div {
+      padding: 17px 21px;
+      border-left: 3px solid var(--cp-blue);
+      background: #f3f6fc;
+      break-inside: avoid;
+    }
+
+    /* Delivery sequence */
+    .cp-delivery {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 26px;
+      list-style: none;
+      counter-reset: cp-stage;
+    }
+
+    .cp-delivery li {
+      counter-increment: cp-stage;
+      position: relative;
+      padding: 15px 0 0 37px;
+      border-top: 1px solid var(--cp-rule);
+      break-inside: avoid;
+    }
+
+    .cp-delivery li::before {
+      content: counter(cp-stage, decimal-leading-zero);
+      position: absolute;
+      top: 16px;
+      left: 0;
+      color: var(--cp-blue);
+      font-size: .92rem;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cp-output {
+      display: block;
+      margin-top: 6px;
+      font-size: .77rem;
+      font-weight: 590;
+      color: var(--cp-blue);
+    }
+
+    /* Principles and procurement clarification */
+    .cp-values-note strong { color: var(--cp-ink); font-weight: 640; }
+
+    .cp-contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: clamp(25px, 4vw, 48px);
+      margin-top: clamp(30px, 4vw, 50px);
+      background: var(--cp-ink);
+      color: #fff;
+      border-radius: 0 38px 0 0;
+    }
+
+    .cp-contact h2 {
+      font-size: clamp(1.65rem, 3vw, 2.5rem);
+      letter-spacing: -.035em;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .cp-contact a {
+      display: inline-block;
+      overflow-wrap: anywhere;
+      font-size: .93rem;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .25em;
+    }
+
+    .cp-contact a:hover { color: #b9d3ff; }
+
+    .cp-contact-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+      font-style: normal;
+    }
+
+    .cp-contact img { width: 72px; height: auto; }
+
+    .cp-note {
+      margin: 22px 0 32px;
+      font-size: .79rem;
+      line-height: 1.55;
+      color: var(--cp-muted);
+    }
+
+    .cp-note strong { color: var(--cp-ink); }
+
+    .cp-print-heading { display: none; }
+
+    /* Responsive layout */
+    @media (max-width: 740px) {
+      .cp-section { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .cp-hero { grid-template-columns: minmax(0, 1fr) minmax(0, .42fr); }
+      .cp-mark { min-height: 140px; }
+      .cp-mark img { width: 95%; }
+      .cp-hero h1 { font-size: clamp(2.3rem, 7vw, 3.5rem); }
+      .cp-hero-brand { margin-bottom: 16px; }
+      .cp-hero p { margin-top: 16px; }
+    }
+
+    @media screen and (max-width: 480px) {
+      .cp-bar { flex-wrap: wrap; gap: 10px; }
+      .cp-actions { width: 100%; justify-content: space-between; }
+      .cp-hero { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .cp-mark { min-height: 130px; }
+      .cp-mark img { width: 108px; }
+      .cp-facts { grid-template-columns: minmax(0, 1fr); }
+      .cp-facts > div { padding: 11px 0; }
+      .cp-facts > div + div { border-left: 0; border-top: 1px solid var(--cp-rule); padding-left: 0; }
+      .cp-cells, .cp-delivery { grid-template-columns: minmax(0, 1fr); }
+      .cp-contact { grid-template-columns: minmax(0, 1fr); }
+      .cp-contact img { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cp-page *, .cp-page *::before, .cp-page *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* A4 print — capabilities on page 1; delivery and contact on page 2. */
+    @page { size: A4; margin: 13mm 14mm; }
+
+    @media print {
+      html, body.cp-page {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        overflow: visible;
+        background: #fff;
+        font-size: 10pt;
+        line-height: 1.4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .cp-shell { max-width: none; padding: 0; margin: 0; }
+      .cp-bar { display: none; }
+      .cp-doc { border: 0; border-radius: 0; margin: 0; overflow: visible; }
+      .cp-hero {
+        grid-template-columns: minmax(0, 1fr) 36mm;
+        padding: 9mm;
+        gap: 5mm;
+        border-radius: 0 19mm 0 0;
+        break-inside: avoid;
+      }
+
+      .cp-hero-brand { font-size: 10pt; margin-bottom: 4mm; }
+      .cp-hero h1 { font-size: 30pt; }
+      .cp-hero p { font-size: 9.5pt; margin-top: 4mm; line-height: 1.45; }
+      .cp-mark { min-height: 0; }
+      .cp-mark::before { background-size: 7mm 7mm; }
+      .cp-mark img { width: 29mm; filter: none; }
+      .cp-facts { grid-template-columns: .7fr 1.1fr 1.2fr; padding-inline: 9mm; }
+      .cp-facts > div { padding: 3.5mm 3mm 3.5mm 0; }
+      .cp-facts > div + div { border-left: 1px solid var(--cp-rule); padding-left: 5mm; }
+      .cp-facts dt { font-size: 8pt; }
+      .cp-facts dd { font-size: 10pt; }
+      .cp-content { padding: 0; }
+
+      .cp-section {
+        grid-template-columns: minmax(0, .78fr) minmax(0, 2.22fr);
+        padding-block: 6mm;
+        gap: 6mm;
+      }
+      .cp-section h2 { font-size: 16pt; line-height: 1.1; }
+      .cp-cells { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 6mm; }
+      .cp-cells > div { padding: 3mm 0 4mm; }
+      .cp-cells h3, .cp-engagement h3, .cp-delivery h3 {
+        font-size: 10.5pt;
+        margin-bottom: 2mm;
+      }
+      .cp-cells p, .cp-engagement p, .cp-delivery p, .cp-values-note {
+        font-size: 9.5pt;
+        line-height: 1.4;
+      }
+
+      .cp-sheet-two { break-before: page; }
+      .cp-print-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 4mm;
+        border-bottom: 1px solid var(--cp-rule);
+        font-size: 10pt;
+        font-weight: 650;
+      }
+      .cp-print-heading span { color: var(--cp-muted); font-size: 8.5pt; font-weight: 500; }
+      .cp-engagement { gap: 2.5mm; }
+      .cp-engagement > div { padding: 2.5mm 4mm; }
+      .cp-delivery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4mm 5mm; }
+      .cp-delivery li { padding: 3mm 0 0 7mm; }
+      .cp-delivery li::before { top: 3mm; font-size: 9pt; }
+      .cp-output { margin-top: 1.3mm; font-size: 8pt; }
+      .cp-contact {
+        grid-template-columns: minmax(0, 1fr) auto;
+        margin-top: 4mm;
+        padding: 5mm 7mm;
+        border-radius: 0 9mm 0 0;
+        break-inside: avoid;
+      }
+      .cp-contact h2 { font-size: 16pt; margin-bottom: 2mm; }
+      .cp-contact img { width: 15mm; }
+      .cp-contact a { font-size: 9pt; }
+      .cp-contact-links { gap: 1mm; }
+      .cp-note { font-size: 8pt; margin: 3.5mm 0 0; line-height: 1.4; }
+    }
+  </style>
+</head>
+
+<body class="cp-page">
+
+  <div class="cp-shell">
+
+    <nav class="cp-bar" aria-label="Profile navigation">
+
+      <a class="cp-brand" href="index.html">
+        <img src="logo.webp" width="30" height="34" alt="">
+        <span>Lucid Clay</span>
+      </a>
+
+      <div class="cp-actions">
+        <a class="cp-back" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true">
+            <path d="M19 12H5m7 7-7-7 7-7"/>
+          </svg>
+          Back to website
+        </a>
+
+        <button class="cp-print" type="button" onclick="window.print()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true">
+            <path d="M7 8V3h10v5M7 17H4v-6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6h-3"/>
+            <path d="M7 14h10v7H7zM17 11h.01"/>
+          </svg>
+          Print or save PDF
+        </button>
+      </div>
+
+    </nav>
+
+    <main class="cp-doc">
+
+      <div class="cp-sheet-one">
+
+        <header class="cp-hero">
+          <div class="cp-hero-copy">
+            <span class="cp-hero-brand">Lucid Clay</span>
+            <h1>Capability profile.</h1>
+            <p>
+              A software engineering and AI consultancy designing,
+              building and handing over custom systems for enterprises,
+              public institutions and growing organisations.
+            </p>
+          </div>
+
+          <div class="cp-mark" aria-hidden="true">
+            <img src="mark.svg" width="560" height="640" alt="">
+          </div>
+        </header>
+
+        <dl class="cp-facts">
+          <div><dt>Founded</dt><dd>2026</dd></div>
+          <div><dt>Based in</dt><dd>Lahore, Pakistan</dd></div>
+          <div><dt>Working</dt><dd>Remotely, worldwide</dd></div>
+        </dl>
+
+        <div class="cp-content">
+
+          <section class="cp-section" aria-labelledby="cp-capabilities">
+            <h2 id="cp-capabilities">Engineering <span>capabilities.</span></h2>
+            <div class="cp-cells">{{profileDisciplines}}</div>
+          </section>
+
+        </div>
+
+      </div>
+
+      <div class="cp-sheet-two cp-content">
+
+        <div class="cp-print-heading" aria-hidden="true">
+          Lucid Clay
+          <span>Capability profile</span>
+        </div>
+
+        <section class="cp-section" aria-labelledby="cp-engage">
+          <h2 id="cp-engage">Ways to <span>engage.</span></h2>
+
+          <div class="cp-engagement">
+            <div>
+              <h3>Project delivery</h3>
+              <p>Agreed scope, deliverables, milestones and price before development begins.</p>
+            </div>
+            <div>
+              <h3>Implementation partnership</h3>
+              <p>A defined engineering workstream for prime contractors and software teams, subject to procurement and contract terms.</p>
+            </div>
+            <div>
+              <h3>Technical discovery</h3>
+              <p>Feasibility, legacy assessment and architecture before committing to development.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="cp-section" aria-labelledby="cp-delivery-title">
+          <h2 id="cp-delivery-title">Delivery <span>approach.</span></h2>
+
+          <ol class="cp-delivery">
+            <li>
+              <h3>Discover</h3>
+              <p>Understand workflows, requirements and risks.</p>
+              <span class="cp-output">Requirements and risk assessment</span>
+            </li>
+            <li>
+              <h3>Design</h3>
+              <p>Define architecture, scope and acceptance criteria.</p>
+              <span class="cp-output">Agreed technical plan</span>
+            </li>
+            <li>
+              <h3>Build and validate</h3>
+              <p>Review working software in visible increments.</p>
+              <span class="cp-output">Working software and test evidence</span>
+            </li>
+            <li>
+              <h3>Launch and hand over</h3>
+              <p>Release to the agreed environment and transfer knowledge.</p>
+              <span class="cp-output">Source, documentation and agreed support</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="cp-section" aria-labelledby="cp-standards">
+          <h2 id="cp-standards">Our <span>standards.</span></h2>
+
+          <p class="cp-values-note">
+            <strong>Integrity, accountability, respectful collaboration and engineering with care.</strong>
+            We communicate risks openly, take responsibility for agreed
+            commitments and approach reliability, accessibility, security
+            and maintainability as engineering responsibilities.
+          </p>
+        </section>
+
+        <section class="cp-contact" aria-labelledby="cp-contact-title">
+
+          <div>
+            <h2 id="cp-contact-title">Start a conversation.</h2>
+
+            <address class="cp-contact-links">
+              <a href="mailto:contact@lucidclay.com">contact@lucidclay.com</a>
+              <a href="https://lucidclay.com/">lucidclay.com</a>
+              <a href="https://pk.linkedin.com/company/lucidclay">linkedin.com/company/lucidclay</a>
+            </address>
+          </div>
+
+          <img src="mark.svg" width="560" height="640" alt="">
+
+        </section>
+
+        <p class="cp-note">
+          <strong>Supplier information.</strong>
+          This profile describes capabilities offered and how we work.
+          It does not constitute a claim of certifications, eligibility
+          for a particular procurement or completed institutional contracts.
+          References, resourcing and eligibility evidence are subject to
+          verification and agreement.
+        </p>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

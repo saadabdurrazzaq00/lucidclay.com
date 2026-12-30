@@ -1,0 +1,207 @@
+/* =========================================
+   LUCID CLAY — FLOATING 3D ILLUSTRATIONS
+   ========================================= */
+
+#clients .lc-sector-image {
+  --lc-float-height: 14px;
+  --lc-float-pitch: 2.5deg;
+  --lc-float-yaw: 3deg;
+  --lc-float-duration: 7.8s;
+
+  position: relative;
+  isolation: isolate;
+  perspective: 1400px;
+}
+
+/* =========================================
+   DYNAMIC GROUND SHADOW
+   ========================================= */
+
+#clients .lc-sector-image::before {
+  content: "";
+
+  position: absolute;
+  z-index: 0;
+
+  left: 13%;
+  right: 13%;
+  bottom: 1%;
+
+  height: 9%;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(3, 15, 53, .53) 0%,
+    rgba(3, 15, 53, .24) 42%,
+    transparent 72%
+  );
+
+  opacity: .58;
+
+  pointer-events: none;
+  transform-origin: center;
+}
+
+/* =========================================
+   SVG PERSPECTIVE
+   ========================================= */
+
+#clients .lc-sector-image svg {
+  position: relative;
+  z-index: 1;
+
+  transform-origin: 50% 55%;
+
+  backface-visibility: hidden;
+}
+
+/* Preserve the original entrance animation. */
+
+#clients.lc-sector-ready
+.lc-sector-pane.is-active
+.lc-sector-image {
+
+  animation:
+    lc-showcase-art-in
+    .68s
+    var(--lc-sector-ease)
+    both;
+
+}
+
+/* =========================================
+   CONTINUOUS FLOATING ANIMATION
+   ========================================= */
+
+#clients.lc-sector-ready
+.lc-sector-pane.is-active
+.lc-sector-image svg {
+
+  animation:
+    lc-sector-float-3d
+    var(--lc-float-duration)
+    ease-in-out
+    .68s
+    infinite
+    backwards;
+
+  will-change: transform;
+}
+
+/* Animate the ground shadow independently. */
+
+#clients.lc-sector-ready
+.lc-sector-pane.is-active
+.lc-sector-image::before {
+
+  animation:
+    lc-sector-floating-shadow
+    var(--lc-float-duration)
+    ease-in-out
+    .68s
+    infinite
+    backwards;
+
+}
+
+/* =========================================
+   3D FLOATING KEYFRAMES
+   ========================================= */
+
+@keyframes lc-sector-float-3d {
+
+  0%, 100% {
+
+    transform:
+      translate3d(0, 0, 0)
+      rotateX(0deg)
+      rotateY(calc(-1 * var(--lc-float-yaw)));
+
+  }
+
+  50% {
+
+    transform:
+      translate3d(
+        0,
+        calc(-1 * var(--lc-float-height)),
+        0
+      )
+      rotateX(var(--lc-float-pitch))
+      rotateY(var(--lc-float-yaw));
+
+  }
+
+}
+
+/* =========================================
+   REALISTIC SHADOW MOVEMENT
+   ========================================= */
+
+@keyframes lc-sector-floating-shadow {
+
+  0%, 100% {
+
+    transform:
+      scaleX(1)
+      scaleY(1);
+
+    opacity: .58;
+
+  }
+
+  50% {
+
+    transform:
+      scaleX(1.08)
+      scaleY(.93);
+
+    opacity: .33;
+
+  }
+
+}
+
+/* =========================================
+   RESPONSIVE FLOATING MOTION
+   ========================================= */
+
+@media (max-width: 660px) {
+
+  #clients .lc-sector-image {
+
+    --lc-float-height: 7px;
+    --lc-float-pitch: 1.5deg;
+    --lc-float-yaw: 2deg;
+
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce), print {
+
+  #clients.lc-sector-ready
+  .lc-sector-pane.is-active
+  .lc-sector-image,
+
+  #clients.lc-sector-ready
+  .lc-sector-pane.is-active
+  .lc-sector-image svg,
+
+  #clients.lc-sector-ready
+  .lc-sector-pane.is-active
+  .lc-sector-image::before {
+
+    animation: none !important;
+
+    transform: none !important;
+
+    will-change: auto;
+
+  }
+
+}

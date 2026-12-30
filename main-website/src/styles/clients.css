@@ -1,0 +1,431 @@
+/* Lucid Clay — sector selector
+   Import after sections.css. All styles are scoped to #clients. */
+
+#clients {
+  --lc-sector-blue: var(--cobalt, #1450e0);
+  --lc-sector-ink: var(--ink, #06174a);
+  --lc-sector-ease: cubic-bezier(.2, .8, .2, 1);
+  padding: clamp(80px, 9vw, 144px) 0;
+  background: #fff;
+  color: var(--lc-sector-ink);
+}
+
+#clients .lc-sector-intro {
+  margin-bottom: clamp(34px, 5vw, 72px);
+}
+
+#clients #clients-title {
+  max-width: 100%;
+  font-size: clamp(2.6rem, 5vw, 5.4rem);
+  line-height: 1.03;
+  letter-spacing: -.045em;
+}
+
+#clients #clients-title span {
+  color: var(--lc-sector-blue);
+}
+
+/* =========================================
+   SECTOR NAVIGATION
+   ========================================= */
+
+#clients .lc-sector-layout {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+#clients.lc-sector-ready .lc-sector-layout {
+  grid-template-columns: minmax(240px, 30fr) minmax(0, 70fr);
+  gap: clamp(22px, 3vw, 48px);
+  align-items: stretch;
+}
+
+#clients .lc-sector-tabs {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  gap: 0;
+  border-bottom: 1px solid #d5e1f5;
+}
+
+#clients .lc-sector-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: clamp(96px, 9vw, 134px);
+  width: 100%;
+  padding: 19px clamp(14px, 2vw, 28px);
+  border: 0;
+  border-top: 1px solid #d5e1f5;
+  text-align: left;
+  background: transparent;
+  color: #465984;
+  font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+  font-weight: 620;
+  letter-spacing: -.025em;
+  line-height: 1.22;
+  transition:
+    background-color .3s,
+    color .3s;
+}
+
+#clients .lc-sector-tab::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--lc-sector-blue);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .42s var(--lc-sector-ease);
+}
+
+#clients .lc-sector-tab::after {
+  content: '→';
+  flex: none;
+  font-size: 1.15em;
+  font-weight: 400;
+  line-height: 1;
+  transform: translateX(-5px);
+  transition: transform .35s var(--lc-sector-ease);
+}
+
+#clients .lc-sector-tab:hover {
+  color: var(--lc-sector-blue);
+  background: #f4f8ff;
+}
+
+#clients .lc-sector-tab[aria-selected="true"] {
+  background: #eaf1ff;
+  color: var(--lc-sector-blue);
+}
+
+#clients .lc-sector-tab[aria-selected="true"]::before {
+  transform: scaleY(1);
+}
+
+#clients .lc-sector-tab[aria-selected="true"]::after {
+  transform: translateX(0);
+}
+
+#clients .lc-sector-tab:focus-visible {
+  outline: 2px solid var(--lc-sector-blue);
+  outline-offset: -4px;
+  z-index: 1;
+}
+
+/* =========================================
+   SECTOR DISPLAY
+   Static, readable fallback without JavaScript
+   ========================================= */
+
+#clients .lc-sector-display {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+#clients .lc-sector-pane {
+  min-width: 0;
+  padding: clamp(28px, 4.5vw, 68px);
+  color: #fff;
+  background: var(--lc-sector-blue);
+  border-radius: 0 clamp(32px, 5vw, 76px) 0 clamp(24px, 3vw, 48px);
+}
+
+#clients.lc-sector-ready .lc-sector-display {
+  isolation: isolate;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  gap: 0;
+  border-radius: 0 clamp(32px, 5vw, 76px) 0 clamp(24px, 3vw, 48px);
+  background:
+    radial-gradient(ellipse at 95% 0%, #2769f1 0%, transparent 65%),
+    linear-gradient(132deg, #1450e0 0%, #123da9 60%, #0c2a7a 100%);
+}
+
+/* Subtle architectural geometry, drawn using the existing brand palette. */
+#clients.lc-sector-ready .lc-sector-display::before,
+#clients.lc-sector-ready .lc-sector-display::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgba(218, 233, 255, .18);
+  border-radius: 0 0 0 100%;
+  width: clamp(180px, 34vw, 510px);
+  aspect-ratio: 1;
+  top: -1px;
+  right: -1px;
+}
+
+#clients.lc-sector-ready .lc-sector-display::after {
+  width: clamp(100px, 19vw, 285px);
+}
+
+#clients.lc-sector-ready .lc-sector-pane {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: transparent;
+  border-radius: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#clients.lc-sector-ready .lc-sector-pane.is-active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity .35s var(--lc-sector-ease);
+}
+
+#clients .lc-sector-pane:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -7px;
+}
+
+#clients .lc-sector-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+}
+
+#clients .lc-sector-name {
+  color: #dbe8ff;
+  font-size: clamp(.78rem, 1vw, .95rem);
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 24px;
+}
+
+#clients .lc-sector-pane h3 {
+  max-width: 100%;
+  color: #fff;
+  font-size: clamp(2rem, 3.35vw, 3.9rem);
+  font-weight: 620;
+  letter-spacing: -.04em;
+  line-height: 1.05;
+  text-wrap: balance;
+  margin: 0;
+}
+
+#clients .lc-sector-description {
+  max-width: 43em;
+  color: #eaf1ff;
+  font-size: clamp(1rem, 1.2vw, 1.17rem);
+  line-height: 1.65;
+  margin: 24px 0 34px;
+}
+
+/* =========================================
+   BUSINESS INFORMATION
+   ========================================= */
+
+#clients .lc-sector-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  margin: 0 0 36px;
+}
+
+#clients .lc-sector-details > div {
+  min-width: 0;
+  border-top: 1px solid rgba(220, 233, 255, .48);
+  padding-top: 18px;
+}
+
+#clients .lc-sector-details dt {
+  margin: 0 0 9px;
+  color: #fff;
+  font-weight: 650;
+  font-size: 1rem;
+}
+
+#clients .lc-sector-details dd {
+  margin: 0;
+  color: #e1ebff;
+  font-size: clamp(.9rem, 1.05vw, 1.03rem);
+  line-height: 1.6;
+}
+
+#clients .lc-sector-cta {
+  margin-top: auto;
+  max-width: 100%;
+  background: #fff;
+  color: var(--lc-sector-blue);
+  gap: 16px;
+  text-align: left;
+}
+
+#clients .lc-sector-cta::after {
+  content: '→';
+  flex: none;
+  transition: transform .3s var(--lc-sector-ease);
+}
+
+#clients .lc-sector-cta:hover::after {
+  transform: translateX(4px);
+}
+
+#clients .lc-sector-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+
+/* =========================================
+   ENTRANCE AND SECTOR TRANSITIONS
+   ========================================= */
+
+#clients.lc-sector-entered .lc-sector-intro {
+  animation: lc-sector-rise .7s var(--lc-sector-ease) both;
+}
+
+#clients.lc-sector-entered .lc-sector-tab {
+  animation: lc-sector-rise .55s var(--lc-sector-ease) both;
+  animation-delay: calc(var(--lc-sector-index, 0) * 65ms);
+}
+
+#clients.lc-sector-entered .lc-sector-display {
+  animation: lc-sector-display-in .85s var(--lc-sector-ease) both;
+}
+
+#clients.lc-sector-ready .lc-sector-pane.is-active .lc-sector-content > * {
+  animation: lc-sector-rise .48s var(--lc-sector-ease) both;
+}
+
+#clients .lc-sector-pane.is-active .lc-sector-content > :nth-child(2) {
+  animation-delay: 40ms;
+}
+#clients .lc-sector-pane.is-active .lc-sector-content > :nth-child(3) {
+  animation-delay: 90ms;
+}
+#clients .lc-sector-pane.is-active .lc-sector-content > :nth-child(4) {
+  animation-delay: 140ms;
+}
+#clients .lc-sector-pane.is-active .lc-sector-content > :nth-child(5) {
+  animation-delay: 200ms;
+}
+
+@keyframes lc-sector-rise {
+  from { opacity: 0; transform: translateY(11px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lc-sector-display-in {
+  from { opacity: .25; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+   ========================================= */
+
+@media (max-width: 900px) {
+  #clients.lc-sector-ready .lc-sector-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  #clients .lc-sector-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 0;
+    gap: 8px;
+  }
+
+  #clients .lc-sector-tab {
+    min-height: 76px;
+    font-size: clamp(1rem, 2vw, 1.24rem);
+    background: #f5f8fe;
+    border: 1px solid #d9e4f7;
+    padding: 12px 15px;
+  }
+
+  #clients .lc-sector-tab[aria-selected="true"] {
+    border-color: #1450e0;
+  }
+
+  #clients .lc-sector-pane {
+    padding: clamp(30px, 6vw, 60px);
+  }
+}
+
+@media (max-width: 520px) {
+  #clients { padding-block: 72px; }
+
+  #clients .lc-sector-tabs { gap: 6px; }
+
+  #clients .lc-sector-tab {
+    min-height: 82px;
+    padding: 10px 11px;
+    gap: 7px;
+    font-size: .94rem;
+    overflow-wrap: anywhere;
+  }
+
+  #clients .lc-sector-tab::after { font-size: .95rem; }
+
+  #clients .lc-sector-pane {
+    padding: 28px 23px;
+  }
+
+  #clients .lc-sector-pane h3 {
+    font-size: clamp(1.85rem, 7vw, 2.6rem);
+  }
+
+  #clients .lc-sector-description {
+    margin: 18px 0 28px;
+    font-size: .98rem;
+  }
+
+  #clients .lc-sector-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 19px;
+    margin-bottom: 28px;
+  }
+
+  #clients .lc-sector-cta {
+    min-height: 52px;
+    padding-inline: 16px;
+    font-size: .9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #clients *,
+  #clients *::before,
+  #clients *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  #clients .lc-sector-tabs { display: none !important; }
+  #clients.lc-sector-ready .lc-sector-pane {
+    grid-area: auto;
+    visibility: visible;
+    opacity: 1;
+    break-inside: avoid;
+  }
+  #clients.lc-sector-ready .lc-sector-display {
+    display: block;
+    overflow: visible;
+  }
+  #clients .lc-sector-cta { display: none; }
+}

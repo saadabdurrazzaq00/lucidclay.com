@@ -1,0 +1,268 @@
+/* Lucid Clay — container-anchored spotlight.
+   The absolute overlay travels with the demo and never changes its layout. */
+
+.lc-spotlight-host {
+  position: relative;
+}
+
+.lc-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  color: var(--ink, #06174a);
+  isolation: isolate;
+}
+
+.lc-spotlight[hidden],
+.lc-spotlight [hidden] {
+  display: none !important;
+}
+
+/* Static, neutral gray panes span the entire local demo. */
+.lc-spotlight-shades,
+.lc-spotlight-rings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lc-spotlight-shade {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(72, 72, 72, .48);
+  animation: none;
+  transition: none;
+  filter: none;
+  backdrop-filter: none;
+}
+
+.lc-spotlight-ring {
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid #397aff;
+  border-radius: 7px;
+  box-shadow: none;
+  animation: none;
+  transition: none;
+}
+
+/* Anchored beside the real control within the same container. */
+.lc-spotlight-popover {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: min(288px, calc(100% - 20px));
+  max-height: min(300px, calc(100% - 20px));
+  pointer-events: auto;
+  background: #fff;
+  border: 1px solid #cfddfb;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(6, 23, 74, .18);
+  text-align: left;
+  font-family: inherit;
+  animation: none;
+}
+
+/* The arrow is hidden for the docked/off-screen fallback. */
+.lc-spotlight-popover::before {
+  content: "";
+  display: none;
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: #fff;
+  border: solid #cfddfb;
+  border-width: 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.lc-spotlight-popover[data-side="right"]::before {
+  display: block;
+  left: -6px;
+  top: calc(var(--lc-arrow-offset, 24px) - 5px);
+  border-left-width: 1px;
+  border-bottom-width: 1px;
+}
+
+.lc-spotlight-popover[data-side="left"]::before {
+  display: block;
+  right: -6px;
+  top: calc(var(--lc-arrow-offset, 24px) - 5px);
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.lc-spotlight-popover[data-side="below"]::before {
+  display: block;
+  top: -6px;
+  left: calc(var(--lc-arrow-offset, 24px) - 5px);
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.lc-spotlight-popover[data-side="above"]::before {
+  display: block;
+  bottom: -6px;
+  left: calc(var(--lc-arrow-offset, 24px) - 5px);
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+}
+
+.lc-spotlight-panel {
+  padding: 12px 14px;
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+}
+
+.lc-spotlight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+}
+
+.lc-spotlight-progress {
+  color: var(--cobalt, #1450e0);
+  font-size: .71rem;
+  line-height: 1.3;
+  font-weight: 690;
+  letter-spacing: .025em;
+}
+
+.lc-spotlight-title {
+  color: var(--ink, #06174a);
+  font-size: .96rem;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -.01em;
+  margin-bottom: 5px;
+}
+
+.lc-spotlight-description {
+  color: var(--quiet, #44568c);
+  font-size: .82rem;
+  font-weight: 450;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.lc-spotlight-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.lc-spotlight button {
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 620;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color .2s, background-color .2s;
+}
+
+.lc-spotlight-skip {
+  min-height: 32px;
+  padding: 5px 8px;
+  margin-right: -6px;
+  border-radius: 6px;
+  color: var(--quiet, #44568c);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lc-spotlight-skip:hover {
+  color: var(--cobalt, #1450e0);
+  background: #edf3ff;
+}
+
+.lc-spotlight-locate,
+.lc-spotlight-next {
+  min-height: 34px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid #d3e1ff;
+  color: var(--cobalt, #1450e0);
+  background: #edf3ff;
+}
+
+.lc-spotlight-next,
+.lc-spotlight-locate:hover {
+  color: #fff;
+  background: var(--cobalt, #1450e0);
+  border-color: var(--cobalt, #1450e0);
+}
+
+.lc-spotlight-next:hover {
+  background: var(--navy, #071d66);
+}
+
+.lc-spotlight button:focus-visible {
+  outline: 2px solid var(--cobalt, #1450e0);
+  outline-offset: 2px;
+}
+
+/* After skipping, only a small floating re-entry control remains. */
+.lc-spotlight-popover.lc-spotlight-minimised {
+  width: auto;
+  border-radius: 999px;
+  box-shadow: 0 3px 12px rgba(6, 23, 74, .12);
+}
+
+.lc-spotlight-minimised::before {
+  display: none !important;
+}
+
+.lc-spotlight-resume {
+  padding: 8px 12px;
+  min-height: 36px;
+  color: var(--cobalt, #1450e0);
+  border-radius: 999px;
+}
+
+.lc-spotlight-resume:hover {
+  background: #edf3ff;
+}
+
+@media (max-width: 600px) {
+  .lc-spotlight-popover {
+    width: min(260px, calc(100% - 20px));
+  }
+  .lc-spotlight-panel { padding: 10px 12px; }
+  .lc-spotlight-skip,
+  .lc-spotlight-locate,
+  .lc-spotlight-next,
+  .lc-spotlight-resume { min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-spotlight *,
+  .lc-spotlight *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* CRM and BI have dashboard-wide control typography. Keep guide controls small. */
+.crm-dashboard .lc-spotlight button,
+.bi-dashboard .lc-spotlight button {
+  font-size: .75rem;
+  line-height: 1.2;
+  font-weight: 620;
+}
+
+.lc-spotlight-popover.lc-spotlight-minimised {
+  top: 16px !important;
+  right: 16px !important;
+  left: auto !important;
+}

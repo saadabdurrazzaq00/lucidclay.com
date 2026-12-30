@@ -1,0 +1,189 @@
+<section class="contact" id="contact" aria-labelledby="contact-title">
+
+  <div class="wrap contact-grid">
+
+    <div class="contact-side">
+
+      <h2 id="contact-title">
+        Shape your brief.
+      </h2>
+
+      <p>
+        Choose the blocks your project needs, add a few lines,
+        and we will reply with a practical next step.
+      </p>
+
+      <div class="brief-mark" aria-hidden="true">
+        {{markBrief}}
+      </div>
+
+      <p class="brief-count" role="status" data-count>
+        No blocks chosen yet
+      </p>
+
+    </div>
+
+    <form class="brief" id="brief" novalidate>
+
+      <fieldset class="picks">
+
+        <legend>What do you need?</legend>
+
+        <div>{{picks}}</div>
+
+      </fieldset>
+
+      <div class="sentence">
+
+        <p class="fld">
+
+          <label for="f-name">My name is</label>
+
+          <input
+            id="f-name"
+            name="name"
+            maxlength="100"
+            autocomplete="name"
+            required
+          >
+
+          <span class="err" id="e-name"></span>
+
+        </p>
+
+        <p class="fld">
+
+          <label for="f-org">
+            and I work at <small>(optional)</small>
+          </label>
+
+          <input
+            id="f-org"
+            name="organization"
+            maxlength="160"
+            autocomplete="organization"
+          >
+          <span class="err" id="e-org"></span>
+
+        </p>
+
+        <p class="fld">
+
+          <label for="f-type">
+            We are looking for
+          </label>
+
+          <select id="f-type" name="type">
+            <option>Project delivery</option>
+            <option>Implementation partnership</option>
+            <option>Technical discovery</option>
+            <option>Not sure yet</option>
+          </select>
+
+        </p>
+
+        <p class="fld">
+
+          <label for="f-budget">
+            with a budget of
+          </label>
+
+          <select id="f-budget" name="budget">
+            <option>Not decided yet</option>
+            <option>Under $5,000</option>
+            <option>$5,000 to $15,000</option>
+            <option>$15,000 to $50,000</option>
+            <option>Over $50,000</option>
+          </select>
+
+        </p>
+
+        <p class="fld fld-wide">
+
+          <label for="f-details">
+            The problem to solve is
+          </label>
+
+          <textarea
+            id="f-details"
+            name="details"
+            maxlength="3000"
+            rows="4"
+            required
+            aria-describedby="h-details"
+          ></textarea>
+
+          <span class="err" id="e-details"></span>
+
+          <span class="hint" id="h-details">
+            Systems involved, who uses them, what goes wrong today.
+            Please leave out passwords and confidential data.
+          </span>
+
+        </p>
+
+        <p class="fld fld-wide">
+
+          <label for="f-email">
+            You can reach me at
+          </label>
+
+          <input
+            id="f-email"
+            name="email"
+            maxlength="160"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            required
+          >
+
+          <span class="err" id="e-email"></span>
+
+        </p>
+
+      </div>
+
+      <!-- Offscreen spam trap; do not remove. -->
+      <div class="lc-brief-honeypot" aria-hidden="true" inert>
+        <label for="f-website">Leave this field empty</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="lc-brief-security">
+        <div data-turnstile data-sitekey="0x4AAAAAAGWOpDL_6pYP5SIS"></div>
+        <p data-security-status role="status">Security verification</p>
+        <button class="textlink" type="button" data-security-retry hidden>Refresh security check</button>
+      </div>
+
+      <div class="brief-foot">
+        <button class="btn btn-white" type="submit">Send my enquiry</button>
+        <p data-privacy>We use these details to respond to your enquiry.</p>
+      </div>
+      <p class="lc-brief-submit-status" role="status" data-submit-status></p>
+
+      <div class="ready" id="ready" tabindex="-1" hidden>
+        <h3 data-ready-title>Enquiry received.</h3>
+        <div class="lc-brief-confirmation" data-ready-confirmation hidden>
+          <p>Thank you for sharing your requirements. We have securely recorded your brief and will be in touch with a practical next step.</p>
+          <div class="lc-brief-reference">
+            <small>Your enquiry reference</small>
+            <code data-ready-reference></code>
+            <button class="textlink" type="button" data-copy-reference>Copy reference</button>
+          </div>
+        </div>
+        <div data-ready-fallback hidden>
+          <p>Retry the form with the same details first. If you prefer to contact us directly, use the email option below. If you already submitted, include the reference to help avoid a duplicate.</p>
+          <pre data-ready-text></pre>
+          <div class="ready-actions">
+            <a class="btn btn-blue" data-mail href="mailto:contact@lucidclay.com">Open in my email app</a>
+            <button class="textlink" type="button" data-copy>Copy the text</button>
+          </div>
+        </div>
+      </div>
+
+    </form>
+
+  </div>
+
+</section>

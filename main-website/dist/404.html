@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page not found | Lucid Clay</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1450e0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+
+  <style>
+    /* Lucid Clay — brand-specific error page */
+    .lc-lost {
+      --lost-blue: #1450e0;
+      --lost-navy: #071d66;
+      --lost-pale: #d9e7ff;
+      --lost-gutter: clamp(24px, 5vw, 76px);
+      --lost-ease: cubic-bezier(.2, .8, .2, 1);
+      margin: 0;
+      background: var(--lost-blue);
+      color: #fff;
+    }
+
+    .lost-page {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    /* Brand and navigation */
+    .lost-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px var(--lost-gutter);
+    }
+
+    .lost-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 680;
+      letter-spacing: -.035em;
+    }
+
+    .lost-brand img {
+      width: 32px;
+      height: auto;
+    }
+
+    .lost-contact {
+      color: #fff;
+      font-size: .92rem;
+      font-weight: 560;
+      text-decoration: none;
+    }
+
+    .lost-contact:hover {
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+
+    /* Main composition */
+    .lost-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .94fr);
+      align-items: center;
+      gap: clamp(32px, 5vw, 84px);
+      width: 100%;
+      max-width: 1560px;
+      margin-inline: auto;
+      padding: clamp(42px, 7vw, 100px) var(--lost-gutter);
+    }
+
+    .lost-copy {
+      position: relative;
+      z-index: 1;
+      animation: lost-enter .7s var(--lost-ease) both;
+    }
+
+    .lost-code {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--lost-pale);
+      font-size: .88rem;
+      font-weight: 580;
+      letter-spacing: .01em;
+      margin-bottom: 25px;
+    }
+
+    .lost-code::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .lost-title {
+      margin: 0;
+      font-size: clamp(3.4rem, 6.3vw, 7.2rem);
+      line-height: .99;
+      letter-spacing: -.058em;
+      font-weight: 620;
+      text-wrap: balance;
+    }
+
+    .lost-title span {
+      display: block;
+      color: var(--lost-pale);
+    }
+
+    .lost-description {
+      max-width: 30em;
+      margin-top: 25px;
+      font-size: clamp(1rem, 1.4vw, 1.2rem);
+      line-height: 1.6;
+      color: #f4f7ff;
+    }
+
+    .lost-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      align-items: center;
+      margin-top: 32px;
+    }
+
+    .lost-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 32px;
+      min-height: 56px;
+      padding: 15px 23px;
+      background: #fff;
+      color: var(--lost-navy);
+      border-radius: 0 30px 30px 0;
+      font-size: .98rem;
+      font-weight: 650;
+      text-decoration: none;
+      line-height: 1.15;
+      transition: border-radius .35s var(--lost-ease), background .2s;
+    }
+
+    .lost-home:hover {
+      background: var(--lost-pale);
+      border-radius: 30px 0 0 30px;
+    }
+
+    .lost-home svg {
+      width: 21px;
+      height: 21px;
+      flex: none;
+      transition: transform .3s var(--lost-ease);
+    }
+
+    .lost-home:hover svg { transform: translateX(3px); }
+
+    .lost-actions .lost-secondary {
+      color: #fff;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-size: .94rem;
+      font-weight: 560;
+      text-decoration: underline;
+      text-underline-offset: .3em;
+    }
+
+    /* Architectural view of the original mark */
+    .lost-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      align-self: center;
+      aspect-ratio: 1 / 1.02;
+      min-width: 0;
+      isolation: isolate;
+      border-radius: 0 clamp(45px, 8vw, 116px) 0 0;
+      background: radial-gradient(ellipse at 40% 24%, #225cdc, #0b338f 85%);
+      overflow: hidden;
+      animation: lost-enter .85s .12s var(--lost-ease) both;
+    }
+
+    .lost-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, #c4daff29 1px, transparent 1px),
+        linear-gradient(to bottom, #c4daff29 1px, transparent 1px);
+      background-size: 34px 34px;
+      background-position: center;
+      -webkit-mask-image: radial-gradient(ellipse, #000 12%, transparent 85%);
+      mask-image: radial-gradient(ellipse, #000 12%, transparent 85%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .lost-art::after {
+      content: "";
+      position: absolute;
+      bottom: 9%;
+      left: 18%;
+      right: 18%;
+      height: 13%;
+      background: radial-gradient(ellipse, #06174a6b, transparent 72%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .lost-mark {
+      width: 69%;
+      position: relative;
+    }
+
+    .lost-mark > svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 12px 12px #06174a45);
+    }
+
+    .lost-mark .b-line .b-fill {
+      fill: #427dec;
+    }
+
+    .lost-mark .b-line .b-edge {
+      fill: none;
+      stroke: #8bb9ff;
+      stroke-width: 1.15px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* The block coordinates are the original logo's SVG user units. */
+    .lost-mark [data-block="ai"] {
+      transform: translate(0, -.43px);
+    }
+
+    .lost-mark [data-block="enterprise"] {
+      transform: translate(-.38px, -.15px);
+    }
+
+    .lost-mark [data-block="integration"] {
+      transform: translate(.38px, -.15px);
+    }
+
+    .lost-mark [data-block="public"] {
+      transform: translate(-.38px, .17px);
+    }
+
+    .lost-mark [data-block="logistics"] {
+      transform: translate(.38px, .17px);
+    }
+
+    .lost-mark [data-block="automation"] {
+      transform: translate(0, .42px);
+    }
+
+    .lost-mark [data-block="cloud"] .b-fill { fill: #11387e; }
+    .lost-mark [data-block="ai"] .b-fill { fill: #609cff; }
+    .lost-mark [data-block="enterprise"] .b-fill { fill: #4d8fff; }
+    .lost-mark [data-block="integration"] .b-fill { fill: #2f66df; }
+    .lost-mark [data-block="public"] .b-fill { fill: #3c76e8; }
+    .lost-mark [data-block="logistics"] .b-fill { fill: #255acb; }
+    .lost-mark [data-block="automation"] .b-fill { fill: #5793ff; }
+
+    /* The missing front block — only its blueprint remains. */
+    .lost-mark [data-block="software"] .b-fill {
+      fill: #0a2465;
+      fill-opacity: .76;
+    }
+
+    .lost-mark [data-block="software"] .b-edge {
+      stroke: #e4f0ff;
+      stroke-width: 1.8px;
+      stroke-dasharray: 5 6;
+      animation: lost-outline 8s linear infinite;
+    }
+
+    /* Small footer */
+    .lost-footer {
+      padding: 18px var(--lost-gutter) 24px;
+      color: var(--lost-pale);
+      font-size: .82rem;
+    }
+
+    @keyframes lost-enter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lost-outline {
+      to { stroke-dashoffset: -44; }
+    }
+
+    @media (max-width: 800px) {
+      .lost-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        padding-block: 40px;
+      }
+
+      .lost-title { font-size: clamp(3.1rem, 10vw, 5.5rem); }
+
+      .lost-art {
+        width: min(100%, 480px);
+        justify-self: center;
+      }
+
+      .lost-description { margin-top: 19px; }
+      .lost-actions { margin-top: 24px; }
+    }
+
+    @media (max-width: 400px) {
+      .lost-brand { font-size: 1.06rem; }
+      .lost-contact { font-size: .82rem; }
+      .lost-title { font-size: clamp(2.7rem, 10.5vw, 3.6rem); }
+      .lost-art { aspect-ratio: 1; }
+      .lost-code { margin-bottom: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lc-lost *, .lc-lost *::before, .lc-lost *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="lc-lost">
+
+  <div class="lost-page">
+
+    <header class="lost-header">
+      <a class="lost-brand" href="/" aria-label="Lucid Clay home">
+        <img src="/logo.webp" width="30" height="34" alt="">
+        <span>Lucid Clay</span>
+      </a>
+
+      <a href="/#contact" class="lost-contact">Contact us</a>
+    </header>
+
+    <main class="lost-main">
+
+      <div class="lost-copy">
+
+        <p class="lost-code">404 — Page not found</p>
+
+        <h1 class="lost-title">
+          This block is <span>missing.</span>
+        </h1>
+
+        <p class="lost-description">
+          The page you requested may have moved or no longer exists.
+          Let's get you back to the right place.
+        </p>
+
+        <div class="lost-actions">
+
+          <a class="lost-home" href="/">
+            Back to home
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <path d="M4 12h15m-6-6 6 6-6 6"/>
+            </svg>
+          </a>
+
+          <a class="lost-secondary" href="/#disciplines">
+            Explore our capabilities
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="lost-art" aria-hidden="true">
+        <div class="lost-mark"><svg viewBox="-1.792 -2.06 3.584 4.12" stroke-width=".008" stroke-linejoin="round" ><g class="b-line" data-block="cloud"><path class="b-fill" d="M-0.866 -0.5L0 -1L0.866 -0.5L0.866 0.5L0 1L-0.866 0.5Z"/><path class="b-edge" d="M-0.866 -0.5L0 -1L0.866 -0.5L0.866 0.5L0 1L-0.866 0.5ZM0 -1L0.866 -0.5L0 0L-0.866 -0.5Z"/></g><g class="b-line" data-block="ai"><path class="b-fill" d="M-0.612 -1.5L-0.61 -1.528L-0.605 -1.555L-0.595 -1.583L-0.582 -1.609L-0.566 -1.635L-0.546 -1.661L-0.522 -1.685L-0.495 -1.708L-0.466 -1.73L-0.433 -1.75L0 -2L0.866 -1.5L0.866 -0.5L0.433 -0.25L0.398 -0.231L0.36 -0.214L0.32 -0.199L0.278 -0.185L0.234 -0.173L0.189 -0.164L0.143 -0.156L0.096 -0.151L0.048 -0.148L0 -0.146L-0.048 -0.148L-0.096 -0.151L-0.143 -0.156L-0.189 -0.164L-0.234 -0.173L-0.278 -0.185L-0.32 -0.199L-0.36 -0.214L-0.398 -0.231L-0.433 -0.25L-0.466 -0.27L-0.495 -0.292L-0.522 -0.315L-0.546 -0.339L-0.566 -0.365L-0.582 -0.391L-0.595 -0.417L-0.605 -0.445L-0.61 -0.472L-0.612 -0.5Z"/><path class="b-edge" d="M-0.612 -1.5L-0.61 -1.528L-0.605 -1.555L-0.595 -1.583L-0.582 -1.609L-0.566 -1.635L-0.546 -1.661L-0.522 -1.685L-0.495 -1.708L-0.466 -1.73L-0.433 -1.75L0 -2L0.866 -1.5L0.866 -0.5L0.433 -0.25L0.398 -0.231L0.36 -0.214L0.32 -0.199L0.278 -0.185L0.234 -0.173L0.189 -0.164L0.143 -0.156L0.096 -0.151L0.048 -0.148L0 -0.146L-0.048 -0.148L-0.096 -0.151L-0.143 -0.156L-0.189 -0.164L-0.234 -0.173L-0.278 -0.185L-0.32 -0.199L-0.36 -0.214L-0.398 -0.231L-0.433 -0.25L-0.466 -0.27L-0.495 -0.292L-0.522 -0.315L-0.546 -0.339L-0.566 -0.365L-0.582 -0.391L-0.595 -0.417L-0.605 -0.445L-0.61 -0.472L-0.612 -0.5ZM0.433 -1.25L0.398 -1.231L0.36 -1.214L0.32 -1.199L0.278 -1.185L0.234 -1.173L0.189 -1.164L0.143 -1.156L0.096 -1.151L0.048 -1.148L0 -1.146L-0.048 -1.148L-0.096 -1.151L-0.143 -1.156L-0.189 -1.164L-0.234 -1.173L-0.278 -1.185L-0.32 -1.199L-0.36 -1.214L-0.398 -1.231L-0.433 -1.25L-0.466 -1.27L-0.495 -1.292L-0.522 -1.315L-0.546 -1.339L-0.566 -1.365L-0.582 -1.391L-0.595 -1.417L-0.605 -1.445L-0.61 -1.472L-0.612 -1.5L-0.61 -1.528L-0.605 -1.555L-0.595 -1.583L-0.582 -1.609L-0.566 -1.635L-0.546 -1.661L-0.522 -1.685L-0.495 -1.708L-0.466 -1.73L-0.433 -1.75L0 -2L0.866 -1.5Z"/></g><g class="b-line" data-block="public"><path class="b-fill" d="M-1.732 0L-0.866 -0.5L-0.433 -0.25L-0.399 -0.229L-0.365 -0.205L-0.332 -0.178L-0.299 -0.148L-0.267 -0.116L-0.236 -0.082L-0.207 -0.046L-0.178 -0.008L-0.152 0.032L-0.127 0.073L-0.104 0.115L-0.083 0.158L-0.064 0.202L-0.047 0.246L-0.033 0.29L-0.021 0.333L-0.012 0.376L-0.005 0.419L-0.001 0.46L0 0.5L-0.001 0.538L-0.005 0.575L-0.012 0.61L-0.021 0.642L-0.033 0.672L-0.047 0.7L-0.064 0.724L-0.083 0.746L-0.104 0.765L-0.127 0.78L-0.993 1.28L-1.018 1.293L-1.045 1.301L-1.073 1.307L-1.102 1.309L-1.133 1.308L-1.165 1.303L-1.198 1.295L-1.231 1.283L-1.265 1.268L-1.299 1.25L-1.732 1Z"/><path class="b-edge" d="M-1.732 0L-0.866 -0.5L-0.433 -0.25L-0.399 -0.229L-0.365 -0.205L-0.332 -0.178L-0.299 -0.148L-0.267 -0.116L-0.236 -0.082L-0.207 -0.046L-0.178 -0.008L-0.152 0.032L-0.127 0.073L-0.104 0.115L-0.083 0.158L-0.064 0.202L-0.047 0.246L-0.033 0.29L-0.021 0.333L-0.012 0.376L-0.005 0.419L-0.001 0.46L0 0.5L-0.001 0.538L-0.005 0.575L-0.012 0.61L-0.021 0.642L-0.033 0.672L-0.047 0.7L-0.064 0.724L-0.083 0.746L-0.104 0.765L-0.127 0.78L-0.993 1.28L-1.018 1.293L-1.045 1.301L-1.073 1.307L-1.102 1.309L-1.133 1.308L-1.165 1.303L-1.198 1.295L-1.231 1.283L-1.265 1.268L-1.299 1.25L-1.732 1ZM-1.299 0.25L-1.265 0.271L-1.231 0.295L-1.198 0.322L-1.165 0.352L-1.133 0.384L-1.102 0.418L-1.073 0.454L-1.045 0.492L-1.018 0.532L-0.993 0.573L-0.97 0.615L-0.949 0.658L-0.93 0.702L-0.913 0.746L-0.899 0.79L-0.887 0.833L-0.878 0.876L-0.871 0.919L-0.867 0.96L-0.866 1L-0.867 1.038L-0.871 1.075L-0.878 1.11L-0.887 1.142L-0.899 1.172L-0.913 1.2L-0.93 1.224L-0.949 1.246L-0.97 1.265L-0.993 1.28L-1.018 1.293L-1.045 1.301L-1.073 1.307L-1.102 1.309L-1.133 1.308L-1.165 1.303L-1.198 1.295L-1.231 1.283L-1.265 1.268L-1.299 1.25L-1.732 1L-1.732 0Z"/></g><g class="b-line" data-block="logistics"><path class="b-fill" d="M0 0L0.866 -0.5L1.732 0L1.732 1L1.661 1.038L1.586 1.072L1.506 1.103L1.422 1.13L1.335 1.153L1.244 1.172L1.152 1.188L1.058 1.198L0.962 1.205L0.866 1.207L0.77 1.205L0.674 1.198L0.58 1.188L0.488 1.172L0.397 1.153L0.31 1.13L0.226 1.103L0.146 1.072L0.071 1.038L0 1Z"/><path class="b-edge" d="M0 0L0.866 -0.5L1.732 0L1.732 1L1.661 1.038L1.586 1.072L1.506 1.103L1.422 1.13L1.335 1.153L1.244 1.172L1.152 1.188L1.058 1.198L0.962 1.205L0.866 1.207L0.77 1.205L0.674 1.198L0.58 1.188L0.488 1.172L0.397 1.153L0.31 1.13L0.226 1.103L0.146 1.072L0.071 1.038L0 1ZM0.866 -0.5L1.732 0L1.661 0.038L1.586 0.072L1.506 0.103L1.422 0.13L1.335 0.153L1.244 0.172L1.152 0.188L1.058 0.198L0.962 0.205L0.866 0.207L0.77 0.205L0.674 0.198L0.58 0.188L0.488 0.172L0.397 0.153L0.31 0.13L0.226 0.103L0.146 0.072L0.071 0.038L0 0Z"/></g><g class="b-line" data-block="enterprise"><path class="b-fill" d="M-1.732 -1L-0.866 -1.5L0 -1L-0.003 -0.923L-0.011 -0.85L-0.024 -0.78L-0.042 -0.715L-0.066 -0.655L-0.094 -0.601L-0.128 -0.551L-0.165 -0.508L-0.207 -0.47L-0.254 -0.439L-1.12 0.061L-1.17 0.085L-1.223 0.103L-1.28 0.114L-1.339 0.118L-1.401 0.115L-1.464 0.106L-1.53 0.089L-1.597 0.066L-1.664 0.036L-1.732 0Z"/><path class="b-edge" d="M-1.732 -1L-0.866 -1.5L0 -1L-0.003 -0.923L-0.011 -0.85L-0.024 -0.78L-0.042 -0.715L-0.066 -0.655L-0.094 -0.601L-0.128 -0.551L-0.165 -0.508L-0.207 -0.47L-0.254 -0.439L-1.12 0.061L-1.17 0.085L-1.223 0.103L-1.28 0.114L-1.339 0.118L-1.401 0.115L-1.464 0.106L-1.53 0.089L-1.597 0.066L-1.664 0.036L-1.732 0ZM-1.732 -1L-0.866 -0.5L-0.869 -0.423L-0.877 -0.35L-0.89 -0.28L-0.908 -0.215L-0.932 -0.155L-0.96 -0.101L-0.994 -0.051L-1.031 -0.008L-1.074 0.03L-1.12 0.061L-1.17 0.085L-1.223 0.103L-1.28 0.114L-1.339 0.118L-1.401 0.115L-1.464 0.106L-1.53 0.089L-1.597 0.066L-1.664 0.036L-1.732 0Z"/></g><g class="b-line" data-block="integration"><path class="b-fill" d="M0 0L0.003 -0.08L0.011 -0.163L0.024 -0.247L0.042 -0.333L0.066 -0.421L0.094 -0.508L0.128 -0.596L0.165 -0.683L0.207 -0.769L0.254 -0.854L0.304 -0.936L0.357 -1.015L0.414 -1.091L0.473 -1.164L0.535 -1.233L0.598 -1.297L0.664 -1.356L0.731 -1.409L0.798 -1.458L0.866 -1.5L1.732 -1L1.732 0L0.866 0.5Z"/><path class="b-edge" d="M0 0L0.003 -0.08L0.011 -0.163L0.024 -0.247L0.042 -0.333L0.066 -0.421L0.094 -0.508L0.128 -0.596L0.165 -0.683L0.207 -0.769L0.254 -0.854L0.304 -0.936L0.357 -1.015L0.414 -1.091L0.473 -1.164L0.535 -1.233L0.598 -1.297L0.664 -1.356L0.731 -1.409L0.798 -1.458L0.866 -1.5L1.732 -1L1.732 0L0.866 0.5ZM1.732 0L0.866 0.5L0.869 0.42L0.877 0.337L0.89 0.253L0.908 0.167L0.932 0.079L0.96 -0.008L0.994 -0.096L1.031 -0.183L1.074 -0.269L1.12 -0.354L1.17 -0.436L1.223 -0.515L1.28 -0.591L1.339 -0.664L1.401 -0.733L1.464 -0.797L1.53 -0.856L1.597 -0.909L1.664 -0.958L1.732 -1Z"/></g><g class="b-line" data-block="automation"><path class="b-fill" d="M-0.866 1L-0.865 0.96L-0.861 0.919L-0.854 0.876L-0.845 0.833L-0.833 0.79L-0.819 0.746L-0.802 0.702L-0.783 0.658L-0.762 0.615L-0.739 0.573L-0.714 0.532L-0.688 0.492L-0.659 0.454L-0.63 0.418L-0.599 0.384L-0.567 0.352L-0.534 0.322L-0.501 0.295L-0.467 0.271L-0.433 0.25L-0.399 0.232L-0.365 0.217L-0.332 0.205L-0.299 0.197L-0.267 0.192L-0.236 0.191L-0.207 0.193L-0.178 0.199L-0.152 0.207L-0.127 0.22L0.739 0.72L0.762 0.735L0.783 0.754L0.802 0.776L0.819 0.8L0.833 0.828L0.845 0.858L0.854 0.89L0.861 0.925L0.865 0.962L0.866 1L0.866 1.5L0 2L-0.866 1.5Z"/><path class="b-edge" d="M-0.866 1L-0.865 0.96L-0.861 0.919L-0.854 0.876L-0.845 0.833L-0.833 0.79L-0.819 0.746L-0.802 0.702L-0.783 0.658L-0.762 0.615L-0.739 0.573L-0.714 0.532L-0.688 0.492L-0.659 0.454L-0.63 0.418L-0.599 0.384L-0.567 0.352L-0.534 0.322L-0.501 0.295L-0.467 0.271L-0.433 0.25L-0.399 0.232L-0.365 0.217L-0.332 0.205L-0.299 0.197L-0.267 0.192L-0.236 0.191L-0.207 0.193L-0.178 0.199L-0.152 0.207L-0.127 0.22L0.739 0.72L0.762 0.735L0.783 0.754L0.802 0.776L0.819 0.8L0.833 0.828L0.845 0.858L0.854 0.89L0.861 0.925L0.865 0.962L0.866 1L0.866 1.5L0 2L-0.866 1.5ZM0 1.5L0.001 1.46L0.005 1.419L0.012 1.376L0.021 1.333L0.033 1.29L0.047 1.246L0.064 1.202L0.083 1.158L0.104 1.115L0.127 1.073L0.152 1.032L0.178 0.992L0.207 0.954L0.236 0.918L0.267 0.884L0.299 0.852L0.332 0.822L0.365 0.795L0.399 0.771L0.433 0.75L0.467 0.732L0.501 0.717L0.534 0.705L0.567 0.697L0.599 0.692L0.63 0.691L0.659 0.693L0.688 0.699L0.714 0.707L0.739 0.72L0.762 0.735L0.783 0.754L0.802 0.776L0.819 0.8L0.833 0.828L0.845 0.858L0.854 0.89L0.861 0.925L0.865 0.962L0.866 1L0.866 1.5L0 2Z"/></g><g class="b-line" data-block="software"><path class="b-fill" d="M-0.866 -0.5L-0.795 -0.538L-0.72 -0.572L-0.64 -0.603L-0.556 -0.63L-0.469 -0.653L-0.378 -0.672L-0.286 -0.688L-0.192 -0.698L-0.096 -0.705L0 -0.707L0.096 -0.705L0.192 -0.698L0.286 -0.688L0.378 -0.672L0.469 -0.653L0.556 -0.63L0.64 -0.603L0.72 -0.572L0.795 -0.538L0.866 -0.5L0.866 0.5L0 1L-0.866 0.5Z"/><path class="b-edge" d="M-0.866 -0.5L-0.795 -0.538L-0.72 -0.572L-0.64 -0.603L-0.556 -0.63L-0.469 -0.653L-0.378 -0.672L-0.286 -0.688L-0.192 -0.698L-0.096 -0.705L0 -0.707L0.096 -0.705L0.192 -0.698L0.286 -0.688L0.378 -0.672L0.469 -0.653L0.556 -0.63L0.64 -0.603L0.72 -0.572L0.795 -0.538L0.866 -0.5L0.866 0.5L0 1L-0.866 0.5ZM0 0L-0.866 -0.5L-0.795 -0.538L-0.72 -0.572L-0.64 -0.603L-0.556 -0.63L-0.469 -0.653L-0.378 -0.672L-0.286 -0.688L-0.192 -0.698L-0.096 -0.705L0 -0.707L0.096 -0.705L0.192 -0.698L0.286 -0.688L0.378 -0.672L0.469 -0.653L0.556 -0.63L0.64 -0.603L0.72 -0.572L0.795 -0.538L0.866 -0.5Z"/></g></svg></div>
+      </div>
+
+    </main>
+
+    <footer class="lost-footer">
+      &copy; 2026 Lucid Clay
+    </footer>
+
+  </div>
+
+</body>
+</html>

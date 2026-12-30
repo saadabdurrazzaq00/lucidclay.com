@@ -1,0 +1,1167 @@
+/* =========================================
+   LUCID CLAY — COMPANY IDENTITY
+   ========================================= */
+
+#company.lc-company {
+  --cp-ease: cubic-bezier(.2, .8, .2, 1);
+  --cp-light: #cce4ff;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: clamp(80px, 10vw, 154px) 0
+           clamp(45px, 6vw, 84px);
+
+  color: #fff;
+
+  background:
+    radial-gradient(
+      ellipse at 79% 36%,
+      #184ab4 0%,
+      transparent 50%
+    ),
+    linear-gradient(
+      125deg,
+      #06174a 0%,
+      #0a256d 55%,
+      #0c358f 100%
+    );
+
+  border-radius: 0 0 clamp(64px, 10vw, 150px) 0;
+}
+
+
+/* =========================================
+   COMPANY LAYOUT AND TYPOGRAPHY
+   ========================================= */
+
+#company .lc-company-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, .94fr)
+    minmax(0, 1.06fr);
+
+  align-items: center;
+
+  gap: clamp(24px, 5vw, 76px);
+}
+
+#company .lc-company-copy {
+  min-width: 0;
+}
+
+#company #company-title {
+  font-size: clamp(2.65rem, 5vw, 5.25rem);
+  line-height: 1.03;
+  letter-spacing: -.045em;
+  font-weight: 620;
+
+  color: #fff;
+
+  text-wrap: balance;
+}
+
+#company #company-title span {
+  display: block;
+  color: #87bdff;
+}
+
+#company .lc-company-description {
+  max-width: 37em;
+
+  color: #d7e6ff;
+
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  line-height: 1.7;
+
+  margin-top: 30px;
+}
+
+#company .lc-company-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 16px 25px;
+
+  margin-top: 38px;
+}
+
+#company .lc-company-links .btn {
+  background: #fff;
+  color: #1450e0;
+}
+
+#company .lc-company-link {
+  color: #fff;
+  gap: 8px;
+}
+
+
+/* =========================================
+   LARGE ANIMATED LOGO STAGE
+   ========================================= */
+
+#company .lc-company-visual {
+  position: relative;
+  min-width: 0;
+}
+
+#company .lc-company-stage {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  perspective: 1400px;
+
+  isolation: isolate;
+
+  min-width: 0;
+
+  aspect-ratio: 1.07;
+
+  padding: clamp(34px, 5vw, 74px);
+
+  background:
+    radial-gradient(
+      ellipse at 50% 43%,
+      #3a80f24f,
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      #2f65d321,
+      #06174a20
+    );
+
+  border: 1px solid #7ab1ff32;
+
+  border-radius: 0 70px 0 34px;
+}
+
+
+/* ARCHITECTURAL BACKGROUND GRID */
+
+#company .lc-company-stage::before {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      #a8c9ff13 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      #a8c9ff13 1px,
+      transparent 1px
+    );
+
+  background-size: 36px 36px;
+
+  mask-image: radial-gradient(
+    ellipse,
+    #000 0%,
+    transparent 78%
+  );
+}
+
+
+/* THREE-DIMENSIONAL FLOOR */
+
+#company .lc-company-floor {
+  position: absolute;
+  z-index: -1;
+
+  left: 13%;
+  right: 13%;
+  bottom: 11%;
+
+  height: 33%;
+
+  transform: perspective(620px) rotateX(57deg);
+
+  border: 1px solid #75b0ff60;
+
+  background:
+    linear-gradient(
+      90deg,
+      #75b0ff30 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      #75b0ff30 1px,
+      transparent 1px
+    ),
+    #1550b516;
+
+  background-size: 15% 25%;
+
+  mask-image: radial-gradient(
+    ellipse,
+    #000 20%,
+    transparent 78%
+  );
+}
+
+
+/* FLOATING LOGO SHADOW */
+
+#company .lc-company-shadow {
+  position: absolute;
+  z-index: 0;
+
+  left: 18%;
+  right: 18%;
+  bottom: 12%;
+
+  height: 11%;
+
+  background: radial-gradient(
+    ellipse,
+    #03133b99,
+    transparent 72%
+  );
+}
+
+
+/* =========================================
+   INTERACTIVE PERSPECTIVE
+   ========================================= */
+
+#company .lc-company-tilt {
+  --cp-tilt-x: 0deg;
+  --cp-tilt-y: 0deg;
+
+  position: relative;
+  z-index: 1;
+
+  width: min(100%, 450px);
+
+  transform:
+    rotateX(var(--cp-tilt-x))
+    rotateY(var(--cp-tilt-y));
+
+  transition: transform .45s var(--cp-ease);
+}
+
+#company .lc-company-mark {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 3.584 / 4.12;
+}
+
+#company .lc-company-blueprint,
+#company .lc-company-solid {
+  position: absolute;
+
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+}
+
+#company .lc-company-blueprint {
+  opacity: 0;
+}
+
+#company .lc-company-solid {
+  filter: drop-shadow(
+    0 18px 28px #010d3b65
+  );
+}
+
+#company .lc-company-mark :is(svg, img) {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+
+  object-fit: contain;
+
+  overflow: visible;
+}
+
+
+/* =========================================
+   BLUEPRINT STYLING
+   ========================================= */
+
+#company .lc-company-blueprint .b-fill {
+  fill: #1450e033;
+}
+
+#company .lc-company-blueprint .b-edge {
+  fill: none;
+
+  stroke: #a8d4ff;
+
+  stroke-width: 1.25px;
+
+  vector-effect: non-scaling-stroke;
+}
+
+
+/* =========================================
+   BLUEPRINT-TO-SOLID BLOCK ASSEMBLY
+   ========================================= */
+
+#company.lc-company-enhanced .lc-company-solid {
+  opacity: 0;
+}
+
+#company.lc-company-enhanced
+.lc-company-mark g[data-block] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#company.lc-company-enhanced.lc-company-revealed
+.lc-company-blueprint {
+
+  animation:
+    lc-cp-blueprint
+    1.85s
+    ease
+    both;
+}
+
+#company.lc-company-revealed
+.lc-company-blueprint .b-edge {
+
+  stroke-dasharray: 1;
+
+  animation:
+    lc-cp-draw
+    .75s
+    var(--cp-ease)
+    both;
+
+  animation-delay:
+    var(--cp-block-delay, 0ms);
+}
+
+#company.lc-company-revealed
+.lc-company-solid {
+
+  animation:
+    lc-cp-materialise
+    .55s
+    ease
+    .72s
+    both;
+}
+
+#company.lc-company-revealed
+.lc-company-solid g[data-block] {
+
+  animation:
+    lc-cp-assemble
+    .96s
+    var(--cp-ease)
+    both;
+
+  animation-delay:
+    calc(.72s + var(--cp-block-delay, 0ms));
+}
+
+
+/* =========================================
+   CONTINUOUS FLOATING ANIMATION
+   ========================================= */
+
+#company.lc-company-revealed
+.lc-company-mark {
+
+  animation:
+    lc-cp-float
+    7.5s
+    ease-in-out
+    2s
+    infinite
+    backwards;
+
+  animation-play-state: paused;
+}
+
+#company.lc-company-revealed.lc-company-inview
+.lc-company-mark {
+
+  animation-play-state: running;
+}
+
+
+/* TEXT ENTRANCE */
+
+#company.lc-company-seen
+.lc-company-copy {
+
+  animation:
+    lc-cp-copy
+    .75s
+    var(--cp-ease)
+    both;
+}
+
+
+/* =========================================
+   ANIMATION KEYFRAMES
+   ========================================= */
+
+@keyframes lc-cp-blueprint {
+
+  0% {
+    opacity: 0;
+  }
+
+  20%, 50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+
+@keyframes lc-cp-draw {
+
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+
+@keyframes lc-cp-materialise {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+@keyframes lc-cp-assemble {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translate(
+        var(--cp-x, 0px),
+        var(--cp-y, 0px)
+      )
+      scale(.94);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translate(0, 0)
+      scale(1);
+  }
+}
+
+
+@keyframes lc-cp-float {
+
+  0%, 100% {
+    transform:
+      translateY(0);
+  }
+
+  50% {
+    transform:
+      translateY(-13px)
+      rotateZ(-1deg);
+  }
+}
+
+
+@keyframes lc-cp-copy {
+
+  from {
+    opacity: .25;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   REPLAY ANIMATION CONTROL
+   ========================================= */
+
+#company .lc-company-replay {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  position: absolute;
+
+  right: 14px;
+  bottom: 12px;
+
+  min-height: 44px;
+
+  padding: 7px 12px;
+
+  border: 1px solid #a8d0ff55;
+
+  background: #071d66a8;
+
+  border-radius: 0 20px 20px 0;
+
+  color: #e5f1ff;
+
+  font-size: .8rem;
+
+  transition: background-color .25s;
+}
+
+#company .lc-company-replay[hidden] {
+  display: none !important;
+}
+
+#company .lc-company-replay:hover {
+  background: #1450e0;
+}
+
+#company .lc-company-replay span {
+  font-size: 1.3em;
+}
+
+
+/* =========================================
+   COMPANY INFORMATION
+   ========================================= */
+
+#company .lc-company-facts {
+  display: grid;
+
+  grid-template-columns:
+    .7fr
+    1.1fr
+    1.2fr;
+
+  gap: 24px;
+
+  margin-top: clamp(50px, 6vw, 92px);
+
+  padding-top: clamp(24px, 3vw, 40px);
+
+  border-top: 1px solid #b4d2ff55;
+}
+
+#company .lc-company-facts dt {
+  margin-bottom: 7px;
+
+  font-size: .88rem;
+
+  color: #b7d3fa;
+}
+
+#company .lc-company-facts dd {
+  color: #fff;
+
+  margin: 0;
+
+  font-size: clamp(1.3rem, 2.1vw, 2.15rem);
+
+  font-weight: 620;
+
+  line-height: 1.13;
+
+  letter-spacing: -.025em;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 850px) {
+
+  #company .lc-company-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 38px;
+  }
+
+  #company .lc-company-visual {
+    width: 100%;
+
+    max-width: 620px;
+
+    justify-self: center;
+  }
+
+  #company .lc-company-copy {
+    max-width: 41em;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 540px) {
+
+  #company.lc-company {
+    padding-block: 68px 44px;
+  }
+
+  #company #company-title {
+    font-size: clamp(
+      2.4rem,
+      9vw,
+      3.3rem
+    );
+  }
+
+  #company .lc-company-description {
+    margin-top: 20px;
+  }
+
+  #company .lc-company-links {
+    margin-top: 28px;
+  }
+
+  #company .lc-company-stage {
+    padding: 35px;
+
+    border-radius: 0 36px 0 22px;
+  }
+
+  #company .lc-company-replay {
+    font-size: .72rem;
+
+    right: 8px;
+    bottom: 8px;
+  }
+
+  #company .lc-company-facts {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    gap: 22px 15px;
+  }
+
+  #company .lc-company-facts
+  > div:last-child {
+
+    grid-column: 1 / -1;
+
+  }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY / REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce), print {
+
+  #company *,
+  #company *::before,
+  #company *::after {
+
+    animation: none !important;
+    transition: none !important;
+
+  }
+
+  #company .lc-company-solid {
+    opacity: 1 !important;
+  }
+
+  #company .lc-company-blueprint,
+  #company .lc-company-replay {
+
+    display: none !important;
+
+  }
+
+  #company .lc-company-tilt {
+    transform: none !important;
+  }
+
+}
+
+/* =========================================
+   CONTINUOUS ARCHITECTURAL LINE FLOW
+   ========================================= */
+
+/* Keep the logo and company content stationary. */
+
+#company .lc-company-mark,
+#company .lc-company-tilt,
+#company .lc-company-copy,
+#company .lc-company-solid {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Keep the solid logo permanently visible. */
+
+#company .lc-company-solid {
+  opacity: 1 !important;
+  z-index: 1;
+}
+
+/* Display the architectural edges above the logo. */
+
+#company .lc-company-blueprint {
+  opacity: 1;
+  z-index: 2;
+
+  pointer-events: none;
+
+  animation: none !important;
+}
+
+#company .lc-company-blueprint .b-fill {
+  fill: none;
+  stroke: none;
+}
+
+/* Illuminated flowing dots. */
+
+#company .lc-company-blueprint .b-edge {
+
+  fill: none;
+
+  stroke: #cce8ff;
+
+  stroke-width: .010;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  vector-effect: none;
+
+  stroke-dasharray: .018 .072;
+  stroke-dashoffset: 0;
+
+  opacity: .76;
+
+  animation: lc-cp-line-flow 1.6s linear infinite;
+
+  animation-play-state: paused;
+
+}
+
+/* Animate only when the section is visible. */
+
+#company.lc-company-inview
+.lc-company-blueprint .b-edge {
+
+  animation-play-state: running;
+
+}
+
+/* Seamless animation loop. */
+
+@keyframes lc-cp-line-flow {
+
+  to {
+
+    stroke-dashoffset: -.090;
+
+  }
+
+}
+
+/* Remove the old replay control. */
+
+#company .lc-company-replay {
+  display: none !important;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce), print {
+
+  #company .lc-company-blueprint .b-edge {
+    animation: none !important;
+  }
+
+}
+
+/* =========================================
+   HOLLOW ANIMATED LOGO SKELETON
+   ========================================= */
+
+/* Completely remove the solid logo. */
+
+#company .lc-company-solid {
+  display: none !important;
+}
+
+/* Display only the architectural skeleton. */
+
+#company .lc-company-blueprint {
+  display: grid !important;
+  opacity: 1 !important;
+  visibility: visible;
+}
+
+/* Remove all surface fills. */
+
+#company .lc-company-blueprint .b-fill {
+  fill: none !important;
+  stroke: none !important;
+}
+
+/* Make the entire logo transparent,
+   including the blocks behind other blocks. */
+
+#company .lc-company-blueprint g[data-block] {
+  mask: none !important;
+}
+
+/* Illuminated flowing dotted edges. */
+
+#company .lc-company-blueprint .b-edge {
+  fill: none !important;
+
+  stroke: #a8d4ff;
+
+  stroke-width: .012;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  stroke-dasharray: .018 .072;
+
+  opacity: .9;
+
+  animation: lc-cp-line-flow 1.6s linear infinite;
+}
+
+/* Remove the solid object's shadow. */
+
+#company .lc-company-shadow {
+  display: none;
+}
+
+/* =========================================
+   HIGH-DEFINITION ARCHITECTURAL SKELETON
+   ========================================= */
+
+#company .lc-company-blueprint {
+
+  filter:
+    drop-shadow(0 0 3px #448fff50)
+    drop-shadow(0 0 15px #1450e025);
+
+}
+
+
+/* PERMANENT STRUCTURAL OUTLINES */
+
+#company .lc-company-blueprint
+.lc-cp-structural-edge {
+
+  fill: none;
+
+  stroke: #619cff;
+
+  stroke-width: .009;
+
+  stroke-linejoin: round;
+  stroke-linecap: round;
+
+  stroke-dasharray: none;
+
+  opacity: .65;
+
+  animation: none !important;
+
+}
+
+
+/* BRIGHT ANIMATED SIGNALS */
+
+#company .lc-company-blueprint .b-edge {
+
+  fill: none !important;
+
+  stroke: #e5f3ff;
+
+  stroke-width: .016;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  stroke-dasharray: .028 .095;
+
+  opacity: 1;
+
+  animation:
+    lc-cp-defined-flow
+    1.8s
+    linear
+    infinite;
+
+}
+
+
+/* =========================================
+   GEOMETRIC DEPTH
+   ========================================= */
+
+/* Rear infrastructure block */
+
+#company .lc-company-blueprint
+[data-block="cloud"] {
+
+  opacity: .35;
+
+}
+
+
+/* Central block — strongest definition */
+
+#company .lc-company-blueprint
+[data-block="software"]
+.lc-cp-structural-edge {
+
+  stroke: #a5cbff;
+
+  stroke-width: .014;
+
+  opacity: .95;
+
+}
+
+
+/* Highlight the central moving signals */
+
+#company .lc-company-blueprint
+[data-block="software"] .b-edge {
+
+  stroke: #ffffff;
+
+  stroke-width: .020;
+
+}
+
+
+/* =========================================
+   CONTINUOUS SIGNAL FLOW
+   ========================================= */
+
+@keyframes lc-cp-defined-flow {
+
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -.123;
+  }
+
+}
+
+
+/* Pause when outside the viewport */
+
+#company:not(.lc-company-inview)
+.lc-company-blueprint .b-edge {
+
+  animation-play-state: paused;
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #company .lc-company-blueprint .b-edge {
+
+    animation: none !important;
+
+  }
+
+}
+
+/* =========================================
+   INTERACTIVE WIREFRAME MATERIALISATION
+   ========================================= */
+
+#company .lc-company-blueprint {
+  pointer-events: auto;
+}
+
+
+/* INVISIBLE INTERACTIVE SURFACES */
+
+#company .lc-company-blueprint .b-fill {
+
+  fill: transparent !important;
+
+  stroke: none !important;
+
+  pointer-events: all;
+
+  cursor: pointer;
+
+}
+
+
+/* PRECISE INTERACTIVE EDGE DETECTION */
+
+#company .lc-cp-hit-map {
+
+  pointer-events: none;
+
+}
+
+#company .lc-cp-edge-hit {
+
+  fill: none;
+
+  stroke: transparent;
+
+  stroke-width: .045;
+
+  pointer-events: stroke;
+
+  cursor: pointer;
+
+}
+
+
+/* =========================================
+   SOLID MATERIAL — HIDDEN BY DEFAULT
+   ========================================= */
+
+#company .lc-cp-surface {
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition:
+    opacity .45s cubic-bezier(.2, .8, .2, 1);
+
+}
+
+
+/* =========================================
+   WIREFRAME TRANSITIONS
+   ========================================= */
+
+#company .lc-company-blueprint g[data-block] {
+
+  transition:
+    opacity .4s ease;
+
+}
+
+
+#company .lc-company-blueprint .b-edge,
+
+#company .lc-company-blueprint
+.lc-cp-structural-edge {
+
+  pointer-events: none;
+
+  transition:
+
+    opacity .35s ease,
+
+    stroke .35s ease;
+
+}
+
+
+/* =========================================
+   HOVER — SOLID BLOCK MATERIALISES
+   ========================================= */
+
+#company .lc-company-blueprint
+g[data-block].lc-cp-active {
+
+  opacity: 1;
+
+}
+
+
+/* Fade the original material into view. */
+
+#company .lc-cp-active .lc-cp-surface {
+
+  opacity: 1;
+
+}
+
+
+/* Dissolve the architectural outlines. */
+
+#company .lc-company-blueprint
+.lc-cp-active .b-edge,
+
+#company .lc-company-blueprint
+.lc-cp-active .lc-cp-structural-edge {
+
+  opacity: 0;
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #company .lc-cp-surface,
+
+  #company .lc-company-blueprint .b-edge,
+
+  #company .lc-company-blueprint
+  .lc-cp-structural-edge {
+
+    transition: none !important;
+
+  }
+
+}

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page not found | Lucid Clay</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1450e0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+
+  <style>
+    /* Lucid Clay — brand-specific error page */
+    .lc-lost {
+      --lost-blue: #1450e0;
+      --lost-navy: #071d66;
+      --lost-pale: #d9e7ff;
+      --lost-gutter: clamp(24px, 5vw, 76px);
+      --lost-ease: cubic-bezier(.2, .8, .2, 1);
+      margin: 0;
+      background: var(--lost-blue);
+      color: #fff;
+    }
+
+    .lost-page {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    /* Brand and navigation */
+    .lost-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px var(--lost-gutter);
+    }
+
+    .lost-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: 680;
+      letter-spacing: -.035em;
+    }
+
+    .lost-brand img {
+      width: 32px;
+      height: auto;
+    }
+
+    .lost-contact {
+      color: #fff;
+      font-size: .92rem;
+      font-weight: 560;
+      text-decoration: none;
+    }
+
+    .lost-contact:hover {
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+
+    /* Main composition */
+    .lost-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .94fr);
+      align-items: center;
+      gap: clamp(32px, 5vw, 84px);
+      width: 100%;
+      max-width: 1560px;
+      margin-inline: auto;
+      padding: clamp(42px, 7vw, 100px) var(--lost-gutter);
+    }
+
+    .lost-copy {
+      position: relative;
+      z-index: 1;
+      animation: lost-enter .7s var(--lost-ease) both;
+    }
+
+    .lost-code {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--lost-pale);
+      font-size: .88rem;
+      font-weight: 580;
+      letter-spacing: .01em;
+      margin-bottom: 25px;
+    }
+
+    .lost-code::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .lost-title {
+      margin: 0;
+      font-size: clamp(3.4rem, 6.3vw, 7.2rem);
+      line-height: .99;
+      letter-spacing: -.058em;
+      font-weight: 620;
+      text-wrap: balance;
+    }
+
+    .lost-title span {
+      display: block;
+      color: var(--lost-pale);
+    }
+
+    .lost-description {
+      max-width: 30em;
+      margin-top: 25px;
+      font-size: clamp(1rem, 1.4vw, 1.2rem);
+      line-height: 1.6;
+      color: #f4f7ff;
+    }
+
+    .lost-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      align-items: center;
+      margin-top: 32px;
+    }
+
+    .lost-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 32px;
+      min-height: 56px;
+      padding: 15px 23px;
+      background: #fff;
+      color: var(--lost-navy);
+      border-radius: 0 30px 30px 0;
+      font-size: .98rem;
+      font-weight: 650;
+      text-decoration: none;
+      line-height: 1.15;
+      transition: border-radius .35s var(--lost-ease), background .2s;
+    }
+
+    .lost-home:hover {
+      background: var(--lost-pale);
+      border-radius: 30px 0 0 30px;
+    }
+
+    .lost-home svg {
+      width: 21px;
+      height: 21px;
+      flex: none;
+      transition: transform .3s var(--lost-ease);
+    }
+
+    .lost-home:hover svg { transform: translateX(3px); }
+
+    .lost-actions .lost-secondary {
+      color: #fff;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-size: .94rem;
+      font-weight: 560;
+      text-decoration: underline;
+      text-underline-offset: .3em;
+    }
+
+    /* Architectural view of the original mark */
+    .lost-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      align-self: center;
+      aspect-ratio: 1 / 1.02;
+      min-width: 0;
+      isolation: isolate;
+      border-radius: 0 clamp(45px, 8vw, 116px) 0 0;
+      background: radial-gradient(ellipse at 40% 24%, #225cdc, #0b338f 85%);
+      overflow: hidden;
+      animation: lost-enter .85s .12s var(--lost-ease) both;
+    }
+
+    .lost-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, #c4daff29 1px, transparent 1px),
+        linear-gradient(to bottom, #c4daff29 1px, transparent 1px);
+      background-size: 34px 34px;
+      background-position: center;
+      -webkit-mask-image: radial-gradient(ellipse, #000 12%, transparent 85%);
+      mask-image: radial-gradient(ellipse, #000 12%, transparent 85%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .lost-art::after {
+      content: "";
+      position: absolute;
+      bottom: 9%;
+      left: 18%;
+      right: 18%;
+      height: 13%;
+      background: radial-gradient(ellipse, #06174a6b, transparent 72%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .lost-mark {
+      width: 69%;
+      position: relative;
+    }
+
+    .lost-mark > svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 12px 12px #06174a45);
+    }
+
+    .lost-mark .b-line .b-fill {
+      fill: #427dec;
+    }
+
+    .lost-mark .b-line .b-edge {
+      fill: none;
+      stroke: #8bb9ff;
+      stroke-width: 1.15px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* The block coordinates are the original logo's SVG user units. */
+    .lost-mark [data-block="ai"] {
+      transform: translate(0, -.43px);
+    }
+
+    .lost-mark [data-block="enterprise"] {
+      transform: translate(-.38px, -.15px);
+    }
+
+    .lost-mark [data-block="integration"] {
+      transform: translate(.38px, -.15px);
+    }
+
+    .lost-mark [data-block="public"] {
+      transform: translate(-.38px, .17px);
+    }
+
+    .lost-mark [data-block="logistics"] {
+      transform: translate(.38px, .17px);
+    }
+
+    .lost-mark [data-block="automation"] {
+      transform: translate(0, .42px);
+    }
+
+    .lost-mark [data-block="cloud"] .b-fill { fill: #11387e; }
+    .lost-mark [data-block="ai"] .b-fill { fill: #609cff; }
+    .lost-mark [data-block="enterprise"] .b-fill { fill: #4d8fff; }
+    .lost-mark [data-block="integration"] .b-fill { fill: #2f66df; }
+    .lost-mark [data-block="public"] .b-fill { fill: #3c76e8; }
+    .lost-mark [data-block="logistics"] .b-fill { fill: #255acb; }
+    .lost-mark [data-block="automation"] .b-fill { fill: #5793ff; }
+
+    /* The missing front block — only its blueprint remains. */
+    .lost-mark [data-block="software"] .b-fill {
+      fill: #0a2465;
+      fill-opacity: .76;
+    }
+
+    .lost-mark [data-block="software"] .b-edge {
+      stroke: #e4f0ff;
+      stroke-width: 1.8px;
+      stroke-dasharray: 5 6;
+      animation: lost-outline 8s linear infinite;
+    }
+
+    /* Small footer */
+    .lost-footer {
+      padding: 18px var(--lost-gutter) 24px;
+      color: var(--lost-pale);
+      font-size: .82rem;
+    }
+
+    @keyframes lost-enter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lost-outline {
+      to { stroke-dashoffset: -44; }
+    }
+
+    @media (max-width: 800px) {
+      .lost-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        padding-block: 40px;
+      }
+
+      .lost-title { font-size: clamp(3.1rem, 10vw, 5.5rem); }
+
+      .lost-art {
+        width: min(100%, 480px);
+        justify-self: center;
+      }
+
+      .lost-description { margin-top: 19px; }
+      .lost-actions { margin-top: 24px; }
+    }
+
+    @media (max-width: 400px) {
+      .lost-brand { font-size: 1.06rem; }
+      .lost-contact { font-size: .82rem; }
+      .lost-title { font-size: clamp(2.7rem, 10.5vw, 3.6rem); }
+      .lost-art { aspect-ratio: 1; }
+      .lost-code { margin-bottom: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lc-lost *, .lc-lost *::before, .lc-lost *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="lc-lost">
+
+  <div class="lost-page">
+
+    <header class="lost-header">
+      <a class="lost-brand" href="/" aria-label="Lucid Clay home">
+        <img src="/logo.webp" width="30" height="34" alt="">
+        <span>Lucid Clay</span>
+      </a>
+
+      <a href="/#contact" class="lost-contact">Contact us</a>
+    </header>
+
+    <main class="lost-main">
+
+      <div class="lost-copy">
+
+        <p class="lost-code">404 — Page not found</p>
+
+        <h1 class="lost-title">
+          This block is <span>missing.</span>
+        </h1>
+
+        <p class="lost-description">
+          The page you requested may have moved or no longer exists.
+          Let's get you back to the right place.
+        </p>
+
+        <div class="lost-actions">
+
+          <a class="lost-home" href="/">
+            Back to home
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <path d="M4 12h15m-6-6 6 6-6 6"/>
+            </svg>
+          </a>
+
+          <a class="lost-secondary" href="/#disciplines">
+            Explore our capabilities
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="lost-art" aria-hidden="true">
+        <div class="lost-mark">{{markLine}}</div>
+      </div>
+
+    </main>
+
+    <footer class="lost-footer">
+      &copy; {{year}} Lucid Clay
+    </footer>
+
+  </div>
+
+</body>
+</html>
