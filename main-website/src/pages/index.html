@@ -2466,7 +2466,7 @@
 
     </div>
 
-    <form class="brief" id="brief" novalidate>
+    <form class="brief" id="brief" method="post" novalidate>
 
       <fieldset class="picks">
 
@@ -2600,7 +2600,13 @@
       </div>
 
       <div class="brief-foot">
-        <button class="btn btn-white" type="submit">Send my enquiry</button>
+        <button
+          class="btn btn-white"
+          type="submit"
+          disabled
+        >
+          Send my enquiry
+        </button>
         <p data-privacy>We use these details to respond to your enquiry.</p>
       </div>
       <p class="lc-brief-submit-status" role="status" data-submit-status></p>
