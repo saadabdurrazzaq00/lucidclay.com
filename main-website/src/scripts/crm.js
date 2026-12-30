@@ -1,5 +1,10 @@
 import { $, el } from './dom.js';
 
+import {
+  createAvatar,
+  allocateAvatar
+} from './avatars.js';
+
 /* =========================================
    LUCID CLAY — ADVANCED CRM
    Local demonstration. No API or email calls.
