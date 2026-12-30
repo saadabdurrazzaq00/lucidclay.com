@@ -1,4 +1,5 @@
 import { $, $$, el } from './dom.js';
+import { createAvatar } from './avatars.js';
 
 /** Each state lists what both desks see and which moves are legal from there. */
 export const PORTAL = {
@@ -55,6 +56,53 @@ const NAMES = { applicant: 'Amal Rivers', officer: 'Joon Park' };
 
 export function initPortal() {
   const root = $('#portal');
+    const people = [
+    {
+      selector: '#desk-a',
+      role: 'Applicant',
+      name: 'Amal Rivers',
+      avatar: 'amal-rivers.webp'
+    },
+    {
+      selector: '#desk-b',
+      role: 'Case officer',
+      name: 'Joon Park',
+      avatar: 'joon-park.webp'
+    }
+  ];
+
+  people.forEach(person => {
+
+    const heading = $(person.selector, root);
+
+    if (!heading) return;
+
+    heading.classList.add('lc-portal-person');
+
+    heading.replaceChildren(
+
+      createAvatar(person.name, person.avatar),
+
+      el(
+        'span',
+        { class: 'lc-portal-person-copy' },
+
+        el(
+          'small',
+          { class: 'lc-portal-role' },
+          person.role
+        ),
+
+        el(
+          'strong',
+          { class: 'lc-portal-name' },
+          person.name
+        )
+      )
+
+    );
+
+  });
   let state = 'draft';
   const trail = $('[data-trail]', root);
   const time = () => new Date().toLocaleTimeString('en-GB');
