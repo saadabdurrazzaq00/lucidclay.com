@@ -191,11 +191,12 @@ async function pages() {
   };
 
   // Generate HTML pages
-  for (const page of [
-    'index.html',
-    'capability-profile.html',
-    '404.html',
-  ]) {
+for (const page of [
+  'index.html',
+  'capability-profile.html',
+  'privacy-policy.html',
+  '404.html',
+]) {
     const html = await readFile(
       path.join(root, 'src/pages', page),
       'utf8'
