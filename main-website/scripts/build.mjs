@@ -190,30 +190,35 @@ async function pages() {
     }).replace(/</g, '\\u003c'),
   };
 
-  // Generate HTML pages
-for (const page of [
-  'index.html',
-  'capability-profile.html',
-  'privacy-policy.html',
-  '404.html',
-]) {
-    const html = await readFile(
-      path.join(root, 'src/pages', page),
+  // Shared header and footer are resolved at build time on every page.
+  // The footer's year placeholder is resolved before the page inserts it.
+  const render = (source, label) =>
+    source.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+      if (!(key in vars)) {
+        throw new Error(`${label}: unknown placeholder {{${key}}}`);
+      }
+      return vars[key];
+    });
+
+  for (const [key, file] of [
+    ['siteHeader', 'site-header.html'],
+    ['siteFooter', 'site-footer.html'],
+  ]) {
+    const source = await readFile(
+      path.join(root, 'src/partials', file),
       'utf8'
     );
+    vars[key] = render(source, file);
+  }
 
-    await writeFile(
-      path.join(dist, page),
-      html.replace(/\{\{(\w+)\}\}/g, (_, key) => {
-        if (!(key in vars)) {
-          throw new Error(
-            `${page}: unknown placeholder {{${key}}}`
-          );
-        }
-
-        return vars[key];
-      })
-    );
+  for (const page of [
+    'index.html',
+    'capability-profile.html',
+    'privacy-policy.html',
+    '404.html',
+  ]) {
+    const source = await readFile(path.join(root, 'src/pages', page), 'utf8');
+    await writeFile(path.join(dist, page), render(source, page));
   }
 
   // Generate logo artwork
@@ -238,6 +243,7 @@ const options = {
 
   entryPoints: {
     site: 'src/scripts/main.js',
+    shell: 'src/scripts/shell.js',
     stage: 'src/scripts/stage.js',
     'site-css': 'src/styles/site.css',
   },
