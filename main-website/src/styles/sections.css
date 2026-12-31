@@ -518,3 +518,16 @@
   vertical-align: middle;
 
 }
+
+
+.brief-foot [data-privacy] a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.brief-foot [data-privacy] a:hover {
+  opacity: 0.7;
+}
