@@ -1,23 +1,52 @@
-import { $, $$ } from './dom.js';
-
+/**
+ * Shared site navigation. Only the homepage has the original section targets.
+ * The secondary pages still get a working mobile menu with cross-page links.
+ */
 export function initNav() {
-  const menu = $('#menu');
-  $('.menu-btn').addEventListener('click', () => menu.showModal());
-  $('.menu-close').addEventListener('click', () => menu.close());
-  $$('a', menu).forEach((a) => a.addEventListener('click', () => menu.close()));
-  matchMedia('(min-width: 900px)').addEventListener('change', (e) => e.matches && menu.open && menu.close());
+  const menu = document.getElementById('menu');
+  const openButton = document.querySelector('.head .menu-btn');
+  const closeButton = menu?.querySelector('.menu-close');
 
-  // Mark the section being read. #disciplines is an anchor inside the opening track.
-  const links = $$('.nav a:not(.nav-cta)');
-  const targets = links.map((a) => $(a.hash));
+  if (menu && openButton && closeButton) {
+    const close = () => { if (menu.open) menu.close(); };
+    openButton.addEventListener('click', () => {
+      if (!menu.open) menu.showModal();
+    });
+    closeButton.addEventListener('click', close);
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
+    matchMedia('(min-width: 900px)').addEventListener('change', event => {
+      if (event.matches) close();
+    });
+  }
+
+  if (document.body.dataset.page !== 'home') return;
+
+  const links = [...document.querySelectorAll('.nav a:not(.nav-cta)')];
+  const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+  const contact = document.getElementById('contact');
   let queued = false;
+
   const update = () => {
     queued = false;
     let current = -1;
-    targets.forEach((t, i) => { if (t.getBoundingClientRect().top < innerHeight * 0.4) current = i; });
-    if ($('#contact').getBoundingClientRect().top < innerHeight * 0.4) current = -1;
-    links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    targets.forEach((target, i) => {
+      if (target && target.getBoundingClientRect().top < innerHeight * 0.4) current = i;
+    });
+    if (contact && contact.getBoundingClientRect().top < innerHeight * 0.4) current = -1;
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
   };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  const schedule = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  };
+
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule, { passive: true });
+  addEventListener('hashchange', schedule);
   update();
 }
