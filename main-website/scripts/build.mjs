@@ -172,7 +172,7 @@ async function pages() {
       logo: 'https://lucidclay.com/logo.webp',
       image: 'https://lucidclay.com/share.png',
       email: 'contact@lucidclay.com',
-      foundingDate: '2026',
+      foundingDate: '2025',
       description: 'Boutique software engineering and AI consultancy.',
       areaServed: 'Worldwide',
 
