@@ -1,4 +1,3 @@
-import { initNav } from './nav.js';
 import { initOpening } from './opening.js';
 import { initEditorial } from './editorial.js';
 import { initPortal } from './portal.js';
@@ -17,7 +16,6 @@ import { initFAQ } from './faq.js';
 
 for (const init of [
 
-  initNav,
   initOpening,
   initEditorial,
   initPortal,
