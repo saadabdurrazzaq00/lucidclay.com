@@ -20,6 +20,19 @@ function shade(n) {
   return '#' + rgb.map((v) => v.toString(16).padStart(2, '0')).join('');
 }
 
+// A separate material for the enquiry mark: preserve the existing geometry
+// and give each visible face a distinct light value on the cobalt background.
+const BRIEF_IDLE = [[19, 55, 146], [127, 190, 255], [58, 133, 234], [18, 48, 131]];
+const BRIEF_SELECTED = [[165, 198, 245], [255, 255, 255], [218, 234, 255], [139, 178, 235]];
+
+function briefShade(n, palette) {
+  const weights = n.map((v) => v * v);
+  const rgb = [0, 1, 2].map((c) => Math.round(
+    weights.reduce((sum, w, i) => sum + w * palette[n[i] >= 0 ? i : 3][c], 0)
+  ));
+  return '#' + rgb.map((v) => v.toString(16).padStart(2, '0')).join('');
+}
+
 function faces(block, offset) {
   const { axis, profile, pos } = block;
   const at = (u, v, w) => toXYZ(axis, u, v, w).map((n, i) => n + pos[i] + offset[i]);
@@ -57,13 +70,27 @@ function hull(points) {
 
 const path = (pts) => 'M' + pts.map((p) => p.map(f).join(' ')).join('L') + 'Z';
 
-/** SVG group for one block. mode: 'solid' uses logo colours, 'line' uses CSS classes. */
+/** SVG group for one block. mode: 'solid' uses logo colours, 'line' is wireframe, 'brief' is selectable shaded geometry. */
 export function blockGroup(block, { offset = [0, 0, 0], mode = 'solid' } = {}) {
   const list = faces(block, offset);
   if (mode === 'line') {
     const outline = path(hull(list.flatMap((l) => l.pts.map(project))));
     const caps = list.filter((l) => l.cap).map((l) => path(l.pts.map(project))).join('');
     return `<g class="b-line" data-block="${block.id}"><path class="b-fill" d="${outline}"/><path class="b-edge" d="${outline}${caps}"/></g>`;
+  }
+  if (mode === 'brief') {
+    const paths = new Map();
+    for (const face of list) {
+      const idle = briefShade(face.n, BRIEF_IDLE);
+      const selected = briefShade(face.n, BRIEF_SELECTED);
+      const key = idle + ':' + selected;
+      paths.set(key, (paths.get(key) || '') + path(face.pts.map(project)));
+    }
+    const shaded = [...paths].map(([key, d]) => {
+      const [idle, selected] = key.split(':');
+      return `<path class="b-face" fill="${idle}" stroke="${idle}" style="--face-idle:${idle};--face-selected:${selected}" d="${d}"/>`;
+    }).join('');
+    return `<g class="b-volume" data-block="${block.id}">${shaded}</g>`;
   }
   // Merge neighbouring facets of the same colour to keep the markup small.
   const paths = new Map();
