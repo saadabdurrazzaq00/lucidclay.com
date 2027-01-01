@@ -19,6 +19,13 @@ const WHITE = new Color('#f3f7ff');
 // How far the whole mark turns to present each block, in radians.
 const TURN = [0, 0.5, 0.25, -0.95, 0.12, 0.5, -0.6, Math.PI];
 
+// The same face can be reached by multiple equivalent angles. Choose the
+// nearest one to the current pose, including when crossing the ±π boundary.
+export function nearestTurn(from, to) {
+  const delta = to - from;
+  return from + Math.atan2(Math.sin(delta), Math.cos(delta));
+}
+
 function blockGeometry({ axis, profile }) {
   const bevel = 0.022;
   const geo = new ExtrudeGeometry(new Shape(profile.map(([u, v]) => new Vector2(u, v))), {
@@ -134,7 +141,7 @@ export function createStage(canvas, { reduced, onPick, onHover }) {
     pointer.y = step(pointer.y, pointer.ty, slow);
     if (!drag.on) drag.turn = step(drag.turn, 0, ease(2.4, dt));
     const face = want.active >= 0 ? TURN[want.active] : 0;
-    now.turn = step(now.turn, face, ease(4.5, dt));
+    now.turn = step(now.turn, nearestTurn(now.turn, face), ease(4.5, dt));
     now.tilt = pointer.y * 0.1;
     mark.rotation.y = now.turn + drag.turn + pointer.x * 0.22;
 
