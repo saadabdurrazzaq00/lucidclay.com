@@ -79,9 +79,21 @@
 .contact-side p { margin-top: 20px; max-width: 26em; }
 .brief-mark { margin-top: 40px; max-width: 400px; }
 .brief-mark svg { width: 100%; height: auto; overflow: visible; }
-.brief-mark .b-line { --line-fill: var(--cobalt); --line: rgb(217 231 255 / .75); }
-.brief-mark .b-fill { transition: fill .3s; }
-.brief-mark .is-on { --line-fill: #fff; --line: var(--cobalt); }
+.brief-mark .b-volume {
+  filter: drop-shadow(0 5px 7px rgb(4 26 92 / .20));
+}
+.brief-mark .b-face {
+  fill: var(--face-idle);
+  stroke: var(--face-idle);
+  transition: fill .32s var(--ease), stroke .32s var(--ease);
+}
+.brief-mark .b-volume.is-on .b-face {
+  fill: var(--face-selected);
+  stroke: var(--face-selected);
+}
+@media (prefers-reduced-motion: reduce) {
+  .brief-mark .b-face { transition: none; }
+}
 .contact-side .brief-count { font-weight: 620; }
 .picks legend { font-size: clamp(1.4rem, 2vw, 2rem); font-weight: 620; letter-spacing: -.02em; margin-bottom: 18px; }
 .picks > div { display: flex; flex-wrap: wrap; gap: 10px; }
