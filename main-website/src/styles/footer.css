@@ -370,16 +370,22 @@ body.lc-secondary:not(.lc-lost) .lc-footer {
 }
 
 
-/* Complementary footer button shapes */
+/* Default complementary shapes */
 
-.lc-footer-capabilities,
-.lc-footer-capabilities:hover,
-.lc-footer-capabilities:focus-visible {
+.lc-footer-capabilities {
   border-radius: 29px 0 0 29px;
 }
 
-.lc-footer-project,
-.lc-footer-project:hover,
-.lc-footer-project:focus-visible {
+.lc-footer-project {
   border-radius: 0 29px 29px 0;
+}
+
+/* Reverse the curves on hover */
+
+.lc-footer-capabilities:hover {
+  border-radius: 0 29px 29px 0;
+}
+
+.lc-footer-project:hover {
+  border-radius: 29px 0 0 29px;
 }
