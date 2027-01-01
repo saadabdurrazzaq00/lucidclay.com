@@ -51,11 +51,6 @@ async function pages() {
     cloud: [.1, 0, -.3],
   };
 
-  const lifted = (y) => (b) => ({
-    ...line,
-    offset: [0, b.pos[1] ? y : 0, 0],
-  });
-
   const built = new Set([
     'cloud',
     'automation',
@@ -76,7 +71,13 @@ async function pages() {
     }),
 
     markBrief: markSVG({
-      layout: lifted(1.25),
+      // Separate the eight actual blocks slightly so even the rear cube
+      // stays identifiable. The other illustrations keep their wireframe.
+      layout: (b) => ({
+        mode: 'brief',
+        offset: [(b.pos[0] - .5) * .38, b.pos[1] ? 2.35 : 0, (b.pos[2] - .5) * .38],
+      }),
+      pad: .16,
     }),
 
     p1: markSVG({
