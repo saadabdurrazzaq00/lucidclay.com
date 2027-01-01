@@ -77,7 +77,7 @@
 .contact { background: var(--cobalt); color: var(--white); border-top-left-radius: var(--quarter); padding: var(--gap) 0; }
 .contact-grid { display: grid; grid-template-columns: 4.4fr 7fr; gap: 56px clamp(40px, 7vw, 128px); }
 .contact-side p { margin-top: 20px; max-width: 26em; }
-.brief-mark { margin-top: 40px; max-width: 400px; }
+.brief-mark { margin-top: 40px; max-width: 480px; }
 .brief-mark svg { width: 100%; height: auto; overflow: visible; }
 .brief-mark .b-line { --line-fill: var(--cobalt); --line: rgb(217 231 255 / .75); }
 .brief-mark .b-fill { transition: fill .3s; }
@@ -116,7 +116,7 @@
   .writing, .clients-top, .company-grid, .faq-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .company-art { max-width: 300px; }
   .faq h2 { max-width: none; }
-  .brief-mark { max-width: 260px; margin-top: 28px; }
+  .brief-mark { max-width: 300px; margin-top: 28px; }
 }
 @media (max-width: 600px) {
   .stages { grid-template-columns: 1fr; gap: 0; }
