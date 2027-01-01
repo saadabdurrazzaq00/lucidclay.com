@@ -11,6 +11,11 @@ export const BLOCK_DURATION = 2400;
 // Verified against all eight profiles and every rotation. The test below
 // guards these limits if the brand geometry ever changes.
 export const FOOTER_BOUNDS = [4.18, 4.5];
+// A sphere-based envelope accommodates every user-controlled viewing angle.
+export const FOOTER_ORBIT_BOUND = 5;
+const DRAG_SENSITIVITY = .010;
+const MAX_PITCH = Math.PI * 65 / 180;
+const KEY_STEP = Math.PI / 12;
 const COS30 = Math.sqrt(3) / 2;
 const clamp = v => Math.max(0, Math.min(1, v));
 const ease = v => { const t = clamp(v); return t * t * (3 - 2 * t); };
@@ -76,6 +81,16 @@ function rotation(axis, angle) {
   ];
 }
 
+/** Whole-mark orientation is independent of the individual block poses. */
+export function footerView(yaw = 0, pitch = 0) {
+  const a = rotation([1,0,-1], pitch);
+  const b = rotation([0,1,0], yaw);
+  return Array.from({length:9}, (_, i) => {
+    const row = i % 3, col = Math.floor(i / 3);
+    return a[row] * b[col*3] + a[3+row] * b[col*3+1] + a[6+row] * b[col*3+2];
+  });
+}
+
 /** Exactly one block moves at a time. Its original slot is never changed. */
 export function footerPose(time) {
   const cycle = BLOCK_DURATION * BLOCKS.length;
@@ -136,13 +151,14 @@ const VERTEX = `
   attribute vec3 aPosition;
   attribute vec3 aNormal;
   uniform mat3 uRotation;
+  uniform mat3 uGroup;
   uniform vec3 uCentre;
   uniform vec2 uScale;
   uniform float uFloat;
   varying vec3 vColour;
   void main() {
-    vec3 p = uRotation * aPosition + uCentre;
-    vec3 n = normalize(uRotation * aNormal);
+    vec3 p = uGroup * (uRotation * aPosition + uCentre);
+    vec3 n = normalize(uGroup * uRotation * aNormal);
     float sx = (p.x - p.z) * 0.866025404;
     float sy = p.y - (p.x + p.z) * 0.5 + uFloat;
     gl_Position = vec4(sx*uScale.x, sy*uScale.y, -dot(p,vec3(1.0))/10.0, 1.0);
@@ -192,6 +208,7 @@ function createRenderer(canvas) {
     position:gl.getAttribLocation(program,'aPosition'),
     normal:gl.getAttribLocation(program,'aNormal'),
     rotate:gl.getUniformLocation(program,'uRotation'),
+    group:gl.getUniformLocation(program,'uGroup'),
     centre:gl.getUniformLocation(program,'uCentre'),
     scale:gl.getUniformLocation(program,'uScale'),
     float:gl.getUniformLocation(program,'uFloat')
@@ -203,7 +220,7 @@ function createRenderer(canvas) {
     return {buffer,count:geometry.length/6};
   });
   // Conservative envelope covers the real extruded shapes and all movement.
-  const [boundX,boundY] = FOOTER_BOUNDS;
+  const boundX = FOOTER_ORBIT_BOUND, boundY = FOOTER_ORBIT_BOUND;
   gl.clearColor(0,0,0,0);
   gl.enable(gl.DEPTH_TEST);
   gl.depthFunc(gl.LEQUAL);
@@ -213,7 +230,7 @@ function createRenderer(canvas) {
   gl.enableVertexAttribArray(locations.position);
   gl.enableVertexAttribArray(locations.normal);
 
-  function draw(time) {
+  function draw(time, view) {
     const w=canvas.clientWidth, h=canvas.clientHeight;
     if(!w || !h || gl.isContextLost()) return false;
     const dpr=Math.min(globalThis.devicePixelRatio || 1,2);
@@ -227,6 +244,7 @@ function createRenderer(canvas) {
     const unit=Math.min(w/(2*boundX), h/(2*boundY));
     gl.uniform2f(locations.scale,2*unit/w,2*unit/h);
     gl.uniform1f(locations.float,Math.sin(time/1000*Math.PI/3)*.055);
+    gl.uniformMatrix3fv(locations.group,false,view);
     const {poses}=footerPose(time);
     meshes.forEach(({buffer,count},i)=>{
       gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
@@ -248,22 +266,43 @@ export function initFooterMark() {
   stage.dataset.ready='true';
 
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let renderer=null, visible=false, paused=false, lost=false, unavailable=false;
+  let renderer=null, visible=false, lost=false, unavailable=false;
   let elapsed=0, last=null, frame=0;
 
+  let yaw=0, pitch=0, pointer=null;
+
+  function interactive() {
+    return visible && !document.hidden && !reduced.matches && !unavailable &&
+      !lost && !!renderer && stage.classList.contains('is-rendered');
+  }
+  function endDrag() {
+    if(!pointer)return;
+    const id=pointer.id;
+    pointer=null;
+    stage.classList.remove('is-dragging');
+    if(stage.hasPointerCapture?.(id))stage.releasePointerCapture(id);
+  }
   function control() {
-    const disabled=reduced.matches || unavailable || lost || !renderer;
-    if(stage.disabled!==disabled)stage.disabled=disabled;
-    const pressed=String(paused),label=paused?'Resume logo animation':'Pause logo animation';
-    if(stage.getAttribute('aria-pressed')!==pressed)stage.setAttribute('aria-pressed',pressed);
+    const enabled=interactive();
+    if(!enabled)endDrag();
+    const tabIndex=enabled?0:-1;
+    if(stage.tabIndex!==tabIndex)stage.tabIndex=tabIndex;
+    const label=enabled
+      ? 'Lucid Clay 3D logo. Drag to rotate, or use the arrow keys. Press Home to reset.'
+      : 'Lucid Clay logo';
     if(stage.getAttribute('aria-label')!==label)stage.setAttribute('aria-label',label);
+  }
+  function rotateBy(dx,dy) {
+    // Wrap yaw and limit vertical tilt so the mark cannot flip upside down.
+    yaw=(yaw+dx*DRAG_SENSITIVITY)%(2*Math.PI);
+    pitch=Math.max(-MAX_PITCH,Math.min(MAX_PITCH,pitch+dy*DRAG_SENSITIVITY));
   }
   function clearFrame() {
     if(frame)cancelAnimationFrame(frame);
     frame=0;last=null;
   }
   function canPlay() {
-    return visible && !document.hidden && !reduced.matches && !paused && !lost && !unavailable;
+    return visible && !document.hidden && !reduced.matches && !lost && !unavailable;
   }
   function failure() {
     unavailable=true;
@@ -275,7 +314,7 @@ export function initFooterMark() {
     try {
       if(!renderer)renderer=createRenderer(canvas);
       if(!renderer){failure();return false;}
-      const drawn=renderer.draw(elapsed);
+      const drawn=renderer.draw(elapsed,footerView(yaw,pitch));
       if(drawn && !stage.classList.contains('is-rendered'))stage.classList.add('is-rendered');
       control();
       return drawn;
@@ -295,16 +334,41 @@ export function initFooterMark() {
       control();
       return;
     }
-    if(!visible || document.hidden || unavailable || lost)return;
+    if(!visible || document.hidden || unavailable || lost){control();return;}
     if(paint() && canPlay())frame=requestAnimationFrame(tick);
   }
 
-  // No standalone pause control. The mark itself can be activated by pointer,
-  // Enter, or Space, to stop/resume its decorative motion.
-  stage.addEventListener('click',()=>{
-    if(stage.disabled)return;
-    paused=!paused;
-    control();sync();
+  // Pointer gestures only affect the view. Never reset or pause the block clock.
+  stage.addEventListener('pointerdown',event=>{
+    if(!interactive() || pointer || event.button!==0)return;
+    pointer={id:event.pointerId,x:event.clientX,y:event.clientY};
+    stage.classList.add('is-dragging');
+    stage.setPointerCapture?.(event.pointerId);
+  });
+  stage.addEventListener('pointermove',event=>{
+    if(!pointer || event.pointerId!==pointer.id)return;
+    const dx=event.clientX-pointer.x, dy=event.clientY-pointer.y;
+    pointer.x=event.clientX;
+    pointer.y=event.clientY;
+    rotateBy(dx,event.pointerType==='touch'?0:dy);
+  });
+  const finish=event=>{if(pointer?.id===event.pointerId)endDrag();};
+  for(const name of ['pointerup','pointercancel','lostpointercapture']){
+    stage.addEventListener(name,finish);
+  }
+  // Keyboard focus provides an alternative to dragging, not a pause toggle.
+  stage.addEventListener('keydown',event=>{
+    if(!interactive() || event.altKey || event.ctrlKey || event.metaKey)return;
+    const step=KEY_STEP/DRAG_SENSITIVITY;
+    switch(event.key){
+      case 'ArrowLeft':rotateBy(-step,0);break;
+      case 'ArrowRight':rotateBy(step,0);break;
+      case 'ArrowUp':rotateBy(0,-step);break;
+      case 'ArrowDown':rotateBy(0,step);break;
+      case 'Home':yaw=0;pitch=0;break;
+      default:return;
+    }
+    event.preventDefault();
   });
   canvas.addEventListener('webglcontextlost',event=>{
     event.preventDefault();
