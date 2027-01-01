@@ -95,7 +95,14 @@ body.lc-secondary:not(.lc-lost) .lc-footer {
   border-radius: 28px;
   overflow: visible;
 }
-.lc-footer-mark:disabled { cursor: default; }
+.lc-footer-mark {
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+.lc-footer-mark.is-rendered { cursor: grab; }
+.lc-footer-mark.is-dragging { cursor: grabbing; }
 .lc-footer-mark:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 4px; }
 
 .lc-footer-mark-glow {
@@ -125,7 +132,7 @@ body.lc-secondary:not(.lc-lost) .lc-footer {
 .lc-footer-mark-static {
   width: auto;
   max-width: 100%;
-  height: 45.8%;
+  height: 41.2%;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
