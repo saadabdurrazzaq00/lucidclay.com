@@ -21,9 +21,13 @@ export function initOpening() {
   let active = null;
   let failed = false;
 
-  const goTo = (i, behavior = reduced ? 'auto' : 'smooth') => {
+  const goTo = (i) => {
     const y = track.getBoundingClientRect().top + scrollY + (FIRST + perStep * (i + 0.5)) * pin.offsetHeight;
-    scrollTo({ top: y, behavior: behavior === 'auto' ? 'instant' : behavior });
+    // Explicit selections must not scroll through intermediate capabilities.
+    // The stage is pinned; snap its scroll position, then let the 3D stage
+    // ease from its current pose directly to the chosen block.
+    scrollTo({ top: y, behavior: 'instant' });
+    update();
   };
 
   function show(i) {
@@ -66,7 +70,7 @@ export function initOpening() {
   addEventListener('resize', queue);
   buttons.forEach((b, i) => {
     b.addEventListener('click', () => goTo(i));
-    b.addEventListener('focus', () => { if (b.matches(':focus-visible') && active !== i) goTo(i, 'auto'); });
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible') && active !== i) goTo(i); });
   });
   // Hidden layers stay in the tab order; focusing one scrolls it into play.
   hero.addEventListener('focusin', () => { if (hero.classList.contains('is-gone')) scrollTo({ top: 0, behavior: 'instant' }); });
