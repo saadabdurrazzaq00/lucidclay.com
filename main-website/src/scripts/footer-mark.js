@@ -14,6 +14,7 @@ export const FOOTER_BOUNDS = [4.18, 4.5];
 // A sphere-based envelope accommodates every user-controlled viewing angle.
 export const FOOTER_ORBIT_BOUND = 5;
 const DRAG_SENSITIVITY = .010;
+export const RETURN_DURATION = 650;
 const MAX_PITCH = Math.PI * 65 / 180;
 const KEY_STEP = Math.PI / 12;
 const COS30 = Math.sqrt(3) / 2;
@@ -269,16 +270,34 @@ export function initFooterMark() {
   let renderer=null, visible=false, lost=false, unavailable=false;
   let elapsed=0, last=null, frame=0;
 
-  let yaw=0, pitch=0, pointer=null;
+  let yaw=0, pitch=0, pointer=null, returning=null;
 
   function interactive() {
     return visible && !document.hidden && !reduced.matches && !unavailable &&
       !lost && !!renderer && stage.classList.contains('is-rendered');
   }
+  function startReturn() {
+    // A complete revolution is the same view: take the shortest route home.
+    yaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));
+    returning={yaw,pitch,elapsed:0};
+  }
+  function advanceReturn(dt) {
+    if(!returning)return;
+    returning.elapsed+=dt;
+    const progress=returning.elapsed/RETURN_DURATION;
+    if(progress>=1){
+      yaw=0;pitch=0;returning=null;
+      return;
+    }
+    const remaining=1-ease(progress);
+    yaw=returning.yaw*remaining;
+    pitch=returning.pitch*remaining;
+  }
   function endDrag() {
     if(!pointer)return;
     const id=pointer.id;
     pointer=null;
+    startReturn();
     stage.classList.remove('is-dragging');
     if(stage.hasPointerCapture?.(id))stage.releasePointerCapture(id);
   }
@@ -288,7 +307,7 @@ export function initFooterMark() {
     const tabIndex=enabled?0:-1;
     if(stage.tabIndex!==tabIndex)stage.tabIndex=tabIndex;
     const label=enabled
-      ? 'Lucid Clay 3D logo. Drag to rotate, or use the arrow keys. Press Home to reset.'
+      ? 'Lucid Clay 3D logo. Drag to rotate; release to return. Use the arrow keys or Home to reset.'
       : 'Lucid Clay logo';
     if(stage.getAttribute('aria-label')!==label)stage.setAttribute('aria-label',label);
   }
@@ -323,7 +342,11 @@ export function initFooterMark() {
   function tick(now) {
     frame=0;
     if(!canPlay()){last=null;return;}
-    if(last!==null)elapsed+=Math.min(64,Math.max(0,now-last));
+    if(last!==null){
+      const dt=Math.min(64,Math.max(0,now-last));
+      elapsed+=dt;
+      advanceReturn(dt);
+    }
     last=now;
     if(paint() && canPlay())frame=requestAnimationFrame(tick);
   }
@@ -341,6 +364,7 @@ export function initFooterMark() {
   // Pointer gestures only affect the view. Never reset or pause the block clock.
   stage.addEventListener('pointerdown',event=>{
     if(!interactive() || pointer || event.button!==0)return;
+    returning=null;
     pointer={id:event.pointerId,x:event.clientX,y:event.clientY};
     stage.classList.add('is-dragging');
     stage.setPointerCapture?.(event.pointerId);
@@ -359,6 +383,8 @@ export function initFooterMark() {
   // Keyboard focus provides an alternative to dragging, not a pause toggle.
   stage.addEventListener('keydown',event=>{
     if(!interactive() || event.altKey || event.ctrlKey || event.metaKey)return;
+    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(event.key))return;
+    returning=null;
     const step=KEY_STEP/DRAG_SENSITIVITY;
     switch(event.key){
       case 'ArrowLeft':rotateBy(-step,0);break;
