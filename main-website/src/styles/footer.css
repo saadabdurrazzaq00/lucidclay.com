@@ -368,3 +368,18 @@ body.lc-secondary:not(.lc-lost) .lc-footer {
 @media print {
   .lc-footer { display: none !important; }
 }
+
+
+/* Complementary footer button shapes */
+
+.lc-footer-capabilities,
+.lc-footer-capabilities:hover,
+.lc-footer-capabilities:focus-visible {
+  border-radius: 29px 0 0 29px;
+}
+
+.lc-footer-project,
+.lc-footer-project:hover,
+.lc-footer-project:focus-visible {
+  border-radius: 0 29px 29px 0;
+}
